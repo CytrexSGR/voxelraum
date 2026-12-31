@@ -1,0 +1,213 @@
+{
+ "schema": 1,
+ "id": "soak-a-v3-oos",
+ "title": "Out-of-sample check of S5 and the v3 world: the six arms of soak-a-v3 on seeds 17-32 (the S5 tuning used seeds 1-16 only; docs/decisions.md 2026-12-14 S5 and v3 out of sample) With the three fbal knobs (v2_expand_fill 1.40, v2_growth_cap_abs 2.4, v2_expand_per_h 0.05) in every arm (docs/plan-fbal.md) and econ_fill_h 2.0 like arm v3 (docs/plan-spiral.md: the first version of this experiment lacked it).",
+ "scenario": "baseline",
+ "seeds": [
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "winner_calm",
+  "overrides": {
+   "tuning": {
+    "faction_balance_v2": true,
+    "econ_place_v2": true,
+    "econ_routes_v2": true,
+    "econ_blocked_v2": true,
+    "econ_specialist_mult": 1.0,
+    "econ_start_surplus": 1.0,
+    "econ_serve_v2": true,
+    "econ_route_hops": 10,
+    "econ_x3_exact": true,
+    "econ_arrival_cap": true,
+    "econ_margin": 1.25,
+    "econ_fill_h": 2.0,
+    "econ_price_v2": true,
+    "econ_price_premium": 0.4,
+    "econ_price_depth": 100.0,
+    "v2_expand_fill": 1.4,
+    "v2_growth_cap_abs": 2.4,
+    "v2_expand_per_h": 0.05,
+    "econ_route_spread": 3,
+    "econ_detour": true,
+    "econ_detour_frac": 0.5
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "raid_supplies",
+   "scenario": "raid_supplies",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0,
+     "econ_price_v2": true,
+     "econ_price_premium": 0.4,
+     "econ_price_depth": 100.0,
+     "v2_expand_fill": 1.4,
+     "v2_growth_cap_abs": 2.4,
+     "v2_expand_per_h": 0.05,
+     "econ_route_spread": 3,
+     "econ_detour": true,
+     "econ_detour_frac": 0.5
+    }
+   }
+  },
+  {
+   "name": "war_ring1",
+   "scenario": "war_ring1",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0,
+     "econ_price_v2": true,
+     "econ_price_premium": 0.4,
+     "econ_price_depth": 100.0,
+     "v2_expand_fill": 1.4,
+     "v2_growth_cap_abs": 2.4,
+     "v2_expand_per_h": 0.05,
+     "econ_route_spread": 3,
+     "econ_detour": true,
+     "econ_detour_frac": 0.5
+    }
+   }
+  },
+  {
+   "name": "pirates_x2",
+   "scenario": "pirates_x2",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0,
+     "econ_price_v2": true,
+     "econ_price_premium": 0.4,
+     "econ_price_depth": 100.0,
+     "v2_expand_fill": 1.4,
+     "v2_growth_cap_abs": 2.4,
+     "v2_expand_per_h": 0.05,
+     "econ_route_spread": 3,
+     "econ_detour": true,
+     "econ_detour_frac": 0.5
+    }
+   }
+  },
+  {
+   "name": "blockade_ring2",
+   "scenario": "blockade_ring2",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0,
+     "econ_price_v2": true,
+     "econ_price_premium": 0.4,
+     "econ_price_depth": 100.0,
+     "v2_expand_fill": 1.4,
+     "v2_growth_cap_abs": 2.4,
+     "v2_expand_per_h": 0.05,
+     "econ_route_spread": 3,
+     "econ_detour": true,
+     "econ_detour_frac": 0.5
+    }
+   }
+  },
+  {
+   "name": "player_floods_ore",
+   "scenario": "player_floods_ore",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0,
+     "econ_price_v2": true,
+     "econ_price_premium": 0.4,
+     "econ_price_depth": 100.0,
+     "v2_expand_fill": 1.4,
+     "v2_growth_cap_abs": 2.4,
+     "v2_expand_per_h": 0.05,
+     "econ_route_spread": 3,
+     "econ_detour": true,
+     "econ_detour_frac": 0.5
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 16
+ }
+}

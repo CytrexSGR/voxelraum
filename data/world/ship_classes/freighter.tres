@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ShipClassDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/galaxy/ship_class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "freighter"
+display_name = "Freighter"
+military = false
+length_min_m = 40.0
+length_max_m = 90.0
+voxel_size = 1.0
+npc_cells_max = 9000
+player_level = 3
+player_budget = 12000
+turrets = 1
+lasers = 0
+mining_lasers = 0
+thruster_units_min = 18
+cargo_units = 90
+hp_s = 4
+hp_m = 1
+hp_l = 0
+shield_max = 1
+jump_drive = false
+sim_roles = PackedStringArray("trade")
+factions = PackedStringArray("cranefolk", "lumen", "salvagers", "shipwrights")
+hull_grammar = "hauler"

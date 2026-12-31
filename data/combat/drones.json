@@ -1,0 +1,7 @@
+{"_doc": "Stage 2(a), docs/plan-hangar.md (defaults D4, D5). `kinds`: one weapon def per drone kind (data/combat/weapons). `hangars`: the drones one hangar holds, by Modules.mount_key of its anchor; a hangar is full when every kind is at its count. Drones are free to build (D1) and not saved (D3).",
+ "kinds": {
+  "combat": {"weapon": "cannon_s"},
+  "interceptor": {"weapon": "pd_s"}},
+ "hangars": {
+  "hangar_s": {"combat": 2},
+  "hangar_m": {"combat": 4, "interceptor": 2}}}

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ShipClassDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/galaxy/ship_class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "tug"
+display_name = "Tug"
+military = false
+length_min_m = 25.0
+length_max_m = 45.0
+voxel_size = 1.0
+npc_cells_max = 4000
+player_level = 3
+player_budget = 12000
+turrets = 0
+lasers = 0
+mining_lasers = 0
+thruster_units_min = 36
+cargo_units = 0
+hp_s = 2
+hp_m = 0
+hp_l = 0
+shield_max = 0
+jump_drive = false
+sim_roles = PackedStringArray("construct")
+factions = PackedStringArray("cranefolk")
+hull_grammar = "crane"

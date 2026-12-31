@@ -1,0 +1,173 @@
+{
+	"base": {
+		"factories": [
+			{
+				"anchor": [
+					22.0,
+					20.0,
+					19.0
+				],
+				"kind": "refinery",
+				"missing": "eisenerz",
+				"rate_h": 0.0,
+				"state": "waiting"
+			},
+			{
+				"anchor": [
+					22.0,
+					20.0,
+					25.0
+				],
+				"kind": "fabricator",
+				"missing": "",
+				"rate_h": 900.0,
+				"state": "running"
+			},
+			{
+				"anchor": [
+					1.0,
+					0.0,
+					1.0
+				],
+				"kind": "foundry",
+				"missing": "titan",
+				"rate_h": 0.0,
+				"state": "waiting"
+			}
+		],
+		"id": "home",
+		"keep": {},
+		"orders": [],
+		"port": {
+			"inbound": [],
+			"outbound": []
+		},
+		"storage": {
+			"bauteile": 60.0,
+			"kristall": 119.0,
+			"stahl": 598.0
+		}
+	},
+	"station": {
+		"age_s": 0.0,
+		"id": "s2_0",
+		"live": true,
+		"makes": [
+			"stahl",
+			"kristall",
+			"bauteile",
+			"titan",
+			"iridium",
+			"legierung",
+			"vorraete"
+		],
+		"needs": [
+			"eisenerz",
+			"kristallerz",
+			"stahl",
+			"kristall",
+			"bauteile",
+			"titanerz",
+			"iridiumerz",
+			"titan",
+			"legierung",
+			"elektronik",
+			"vorraete",
+			"munition"
+		],
+		"rows": [
+			{
+				"buy": 6.0,
+				"item": "eisenerz",
+				"sell": 5.0,
+				"state": "ok",
+				"stock": 236.4
+			},
+			{
+				"buy": 14.0,
+				"item": "kristallerz",
+				"sell": 11.0,
+				"state": "ok",
+				"stock": 339.2
+			},
+			{
+				"buy": 14.0,
+				"item": "stahl",
+				"sell": 12.0,
+				"state": "ok",
+				"stock": 180.4
+			},
+			{
+				"buy": 27.0,
+				"item": "kristall",
+				"sell": 23.0,
+				"state": "ok",
+				"stock": 169.1
+			},
+			{
+				"buy": 64.0,
+				"item": "bauteile",
+				"sell": 56.0,
+				"state": "ok",
+				"stock": 48.0
+			},
+			{
+				"buy": 38.0,
+				"item": "titanerz",
+				"sell": 33.0,
+				"state": "ok",
+				"stock": 41.3
+			},
+			{
+				"buy": 119.0,
+				"item": "iridiumerz",
+				"sell": 104.0,
+				"state": "ok",
+				"stock": 10.3
+			},
+			{
+				"buy": 75.0,
+				"item": "titan",
+				"sell": 66.0,
+				"state": "ok",
+				"stock": 41.3
+			},
+			{
+				"buy": 231.0,
+				"item": "iridium",
+				"sell": 204.0,
+				"state": "ok",
+				"stock": 5.4
+			},
+			{
+				"buy": 141.0,
+				"item": "legierung",
+				"sell": 124.0,
+				"state": "ok",
+				"stock": 41.5
+			},
+			{
+				"buy": 366.0,
+				"item": "elektronik",
+				"sell": 324.0,
+				"state": "ok",
+				"stock": 9.0
+			},
+			{
+				"buy": 10.0,
+				"item": "vorraete",
+				"sell": 8.0,
+				"state": "ok",
+				"stock": 280.0
+			},
+			{
+				"buy": 42.0,
+				"item": "munition",
+				"sell": 36.0,
+				"state": "ok",
+				"stock": 12.0
+			}
+		],
+		"short": []
+	}
+}

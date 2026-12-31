@@ -1,0 +1,95 @@
+{
+ "schema": 1,
+ "id": "stab-04-restock",
+ "title": "Last resort (Q2): background supplies on top of the final set",
+ "scenario": "pre_lab",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "winner_calm",
+  "overrides": {
+   "tuning": {
+    "econ_supplier_mode": 1,
+    "econ_slots_min": 2,
+    "econ_supplies_hubs": true,
+    "econ_regional_works": true,
+    "econ_demand_mult": 1.0,
+    "econ_load": 150.0,
+    "econ_route_hops": 8,
+    "econ_stride": 48
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "restock_2_0",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_restock_h": 2.0
+    }
+   }
+  },
+  {
+   "name": "restock_5_0",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_restock_h": 5.0
+    }
+   }
+  },
+  {
+   "name": "restock_10_0",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_restock_h": 10.0
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 8
+ }
+}

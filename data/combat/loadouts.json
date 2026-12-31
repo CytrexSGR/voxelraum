@@ -1,0 +1,15 @@
+{"classes": {
+  "fighter": {"guns": ["laser_s", "laser_s"], "firepower": 0.1687, "toughness": 0.58},
+  "corvette": {"guns": ["laser_s", "cannon_s"], "turrets": ["cannon_m", "laser_m"], "shields": 1, "firepower": 0.268, "toughness": 0.632, "shield": 0.53},
+  "frigate": {"guns": ["cannon_s", "cannon_s"], "turrets": ["laser_m", "cannon_m", "missile_m", "flak_m"], "shields": 1, "pd": 2, "firepower": 0.404, "toughness": 2.768, "shield": 0.53},
+  "cruiser": {"turrets": ["laser_l", "rail_l", "laser_m", "laser_m", "cannon_m", "cannon_m", "missile_m", "flak_m"], "shields": 2, "pd": 4, "firepower": 0.842, "toughness": 0.694, "shield": 0.369},
+  "capital": {"turrets": ["laser_l", "laser_l", "rail_l", "rail_l", "torpedo_l", "laser_m", "laser_m", "laser_m", "cannon_m", "cannon_m", "cannon_m", "flak_m", "flak_m", "missile_m"], "shields_l": 2, "pd": 6, "firepower": 1.104, "toughness": 1.031, "shield": 1.178},
+  "freighter": {"keep_cargo": true, "turrets": ["flak_m"], "shields": 1, "pd": 2},
+  "miner": {"keep_cargo": true, "pd": 1},
+  "tug": {"pd": 1}},
+ "bias": {
+          "pirates": {"laser_m": "cannon_m", "armor": "heavy", "pod": ["corvette", "frigate", "cruiser", "capital"], "laser_l": "laser_m", "rail_l": "cannon_m", "torpedo_l": "cannon_m", "missile_m": "cannon_m"},
+          "shipwrights": {"cannon_m": "laser_m"},
+          "cranefolk": {"missile_m": "flak_m"},
+          "salvagers": {"cannon_m": "missile_m"},
+          "lumen": {"cannon_s": "laser_s"}}}

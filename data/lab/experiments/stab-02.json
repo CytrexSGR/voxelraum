@@ -1,0 +1,122 @@
+{
+ "schema": 1,
+ "id": "stab-02",
+ "title": "All six candidates and leave-one-out",
+ "scenario": "pre_lab",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "control",
+  "overrides": {}
+ },
+ "treatments": [
+  {
+   "name": "all_ac",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_spare_partial": true,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 2.0
+    }
+   }
+  },
+  {
+   "name": "without_supplier_mode",
+   "overrides": {
+    "tuning": {
+     "econ_spare_partial": true,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 2.0
+    }
+   }
+  },
+  {
+   "name": "without_spare_partial",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 2.0
+    }
+   }
+  },
+  {
+   "name": "without_slots_2",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_spare_partial": true,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 2.0
+    }
+   }
+  },
+  {
+   "name": "without_supplies_hubs",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_spare_partial": true,
+     "econ_slots_min": 2,
+     "econ_regional_works": true,
+     "econ_demand_mult": 2.0
+    }
+   }
+  },
+  {
+   "name": "without_regional_works",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_spare_partial": true,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_demand_mult": 2.0
+    }
+   }
+  },
+  {
+   "name": "without_demand_x2",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_spare_partial": true,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "item.legierung.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 8
+ }
+}

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShieldDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/combat/shield_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "shield_m"
+block_name = "SHIELD_M"
+display_name = "Shield generator"
+capacity = 2000.0
+regen = 80.0
+delay_s = 5.0
+collapse_s = 8.0
+unlock_level = 2

@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "id": "es1-steps",
+ "title": "ES1: the steps of docs/plan-econ-stability.md added one by one on the v2 world (control place_v2), baseline, 168 h",
+ "scenario": "baseline",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "place_v2",
+  "overrides": {
+   "tuning": {
+    "faction_balance_v2": true,
+    "econ_place_v2": true
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "s2_x3",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true
+    }
+   }
+  },
+  {
+   "name": "s3_routes",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true,
+     "econ_routes_v2": true
+    }
+   }
+  },
+  {
+   "name": "s4_blocked",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true
+    }
+   }
+  },
+  {
+   "name": "s5_spec",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0
+    }
+   }
+  },
+  {
+   "name": "s6_hops",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_route_hops": 10
+    }
+   }
+  },
+  {
+   "name": "s7_start",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_route_hops": 10,
+     "econ_start_surplus": 1.0
+    }
+   }
+  },
+  {
+   "name": "s8_serve",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_route_hops": 10,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "item.legierung.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 8
+ }
+}

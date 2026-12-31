@@ -1,0 +1,227 @@
+{
+ "schema": 1,
+ "id": "stab-05-overdrive",
+ "title": "Fallback arm: sink floor 0.9 / 0.75 of the cap (lines overdrive), tau 0.25, player floods, seeds 1-8",
+ "scenario": "pre_lab",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "winner_calm",
+  "overrides": {
+   "tuning": {
+    "econ_supplier_mode": 1,
+    "econ_slots_min": 2,
+    "econ_supplies_hubs": true,
+    "econ_regional_works": true,
+    "econ_demand_mult": 1.0,
+    "econ_load": 150.0,
+    "econ_route_hops": 8,
+    "econ_stride": 48
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "player_floods_ore_f090",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.9
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "player_floods_steel_f090",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.9
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "flood_probe_ore_f090",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.9
+    }
+   },
+   "scenario": "flood_probe_ore"
+  },
+  {
+   "name": "flood_probe_steel_f090",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.9
+    }
+   },
+   "scenario": "flood_probe_steel"
+  },
+  {
+   "name": "winner_calm_f090",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.9
+    }
+   }
+  },
+  {
+   "name": "player_floods_ore_f075",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.75
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "player_floods_steel_f075",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.75
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "flood_probe_ore_f075",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.75
+    }
+   },
+   "scenario": "flood_probe_ore"
+  },
+  {
+   "name": "flood_probe_steel_f075",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.75
+    }
+   },
+   "scenario": "flood_probe_steel"
+  },
+  {
+   "name": "winner_calm_f075",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.75
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "item.eisenerz.stock_ratio",
+  "item.stahl.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 8
+ }
+}

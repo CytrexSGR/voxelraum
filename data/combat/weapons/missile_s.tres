@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/combat/weapon_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "missile_s"
+block_name = "MISSILE_S"
+display_name = "Missile launcher"
+family = "missile"
+size = "S"
+control = "manual"
+group = 2
+dtype = 2
+amount = 300.0
+tuning_key = ""
+rate = 0.0
+salvo = 2
+salvo_gap_s = 0.25
+reload_s = 6.0
+range_m = 900.0
+speed = 220.0
+radius = 2.5
+beam_radius = 1.3
+pierce = 0.0
+impulse = 0.0
+spread_deg = 0.0
+prox_m = 0.0
+vs_ships = 1.0
+missile_hp = 30.0
+missile_accel = 90.0
+missile_turn_deg = 120.0
+lifetime_s = 6.0
+lock_s = 0.8
+targets = PackedStringArray("ships")
+turn_deg = 540.0
+align_deg = 20.0
+mount_key = "missile_s"
+visual = "missile"
+unlock_level = 3

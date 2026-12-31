@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "stab-06",
+ "title": "S7 placement (econ_place_v2) on the post-S5 world: winner_calm, 168 h, seeds 1-16 (plan-sandbox-track S7)",
+ "scenario": "baseline",
+ "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {"name": "winner_calm", "overrides": {"tuning": {"faction_balance_v2": true}}},
+ "treatments": [
+  {"name": "place_v2", "overrides": {"tuning": {"faction_balance_v2": true, "econ_place_v2": true}}}
+ ],
+ "metrics": ["short_share", "pi_median", "crew_lt1_sites", "item.vorraete.stock_ratio", "item.legierung.stock_ratio", "lost_units_h", "spread_best"],
+ "verdict": {"days": 7, "min_stable_seeds": 8}
+}

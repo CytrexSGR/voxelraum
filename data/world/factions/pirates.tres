@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="FactionDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/galaxy/faction_def.gd" id="1"]
+[ext_resource type="Resource" path="res://data/factions/pirate.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = "pirates"
+display_name = "Pirates"
+description = "Raiders in black and red. They hold nests in every ring, hit the home station and rip out unprotected blocks."
+kit = ExtResource("3")
+map_colour = Color(0.85, 0.08, 0.06, 1)
+home_ring = 1
+scattered = false
+hostile = true
+start_reputation = 0
+station_kinds = Array[int]([3])
+mission_kinds = PackedStringArray()
+deliver_items = PackedStringArray()
+ship_classes = PackedStringArray("fighter", "corvette", "frigate", "cruiser")
+gate_lock_rep = 0
+unlocks = Array[Dictionary]([])
+blueprint_dir = ""
+sim_role = "raider"
+relations = {}
+start_fleet = {"fighter": 10, "corvette": 4, "frigate": 1}
+fleet_cap = 70.0
+attack_classes = PackedStringArray("fighter", "corvette", "frigate")
+aggression = 0.8
+defend_share = 0.3
+income_mult = 1.0

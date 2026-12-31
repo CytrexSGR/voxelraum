@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ShipClassDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/galaxy/ship_class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "frigate"
+display_name = "Frigate"
+military = true
+length_min_m = 40.0
+length_max_m = 60.0
+voxel_size = 1.0
+npc_cells_max = 7000
+player_level = 3
+player_budget = 12000
+turrets = 4
+lasers = 2
+mining_lasers = 0
+thruster_units_min = 24
+cargo_units = 24
+hp_s = 8
+hp_m = 4
+hp_l = 1
+shield_max = 2
+laser_cap = 12
+jump_drive = false
+sim_roles = PackedStringArray("patrol", "guard", "raid")
+factions = PackedStringArray("cranefolk", "pirates", "shipwrights")
+hull_grammar = "brick"

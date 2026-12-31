@@ -1,0 +1,17 @@
+{
+	"version": 1,
+	"_doc": "Raw rates in units per game hour at full station_hp (docs/plan-economy.md, Decision 2). The balance pass in EconSites scales every line per item; only the proportions between these numbers matter, except where a scaled line would fall under econ_rate_min or an item's f would pass econ_f_max: then the raw numbers here are the thing to change, never a clamp.",
+	"_specialist_mult": "Not read any more (ES1): the factor on a specialist's lines is the knob Tuning.econ_specialist_mult, default 2.0.",
+	"mine": {"per_fraction": 200.0, "crew": 6.0},
+	"ore_weight": {"eisenerz": 1.0, "kristallerz": 4.0, "titanerz": 1.0, "iridiumerz": 1.0},
+	"refinery": {"raw": 15.0, "crew": 10.0, "share": {"stahl": 1.0, "kristall": 1.0, "titan": 1.0, "iridium": 1.0}},
+	"assembly": {"raw": 12.0, "crew": 4.0},
+	"works": {"raw": 4.0, "crew": 4.0},
+	"farm": {"raw": 30.0},
+	"hub_farm": {"raw": 30.0},
+	"habitat": {"supplies": 8.0},
+	"yard": {"bauteile": 6.0, "legierung": 3.0, "elektronik": 1.5, "munition": 2.0},
+	"export": {"rate": 30.0},
+	"salvage": {"stahl": 10.0, "bauteile": 2.0},
+	"gallery": {"supplies_mult": 2.0, "electronics_raw": 2.0}
+}

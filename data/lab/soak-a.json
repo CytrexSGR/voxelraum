@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "id": "soak-a",
+ "title": "Soak layer A: nightly number sim, economy on, shipped defaults, 168 h x seeds 1-16 x 6 arms (plan-sandbox-track S1)",
+ "scenario": "baseline",
+ "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {"name": "winner_calm", "overrides": {"tuning": {"faction_balance_v2": true}}},
+ "treatments": [
+  {"name": "raid_supplies", "scenario": "raid_supplies", "overrides": {"tuning": {"faction_balance_v2": true}}},
+  {"name": "war_ring1", "scenario": "war_ring1", "overrides": {"tuning": {"faction_balance_v2": true}}},
+  {"name": "pirates_x2", "scenario": "pirates_x2", "overrides": {"tuning": {"faction_balance_v2": true}}},
+  {"name": "blockade_ring2", "scenario": "blockade_ring2", "overrides": {"tuning": {"faction_balance_v2": true}}},
+  {"name": "player_floods_ore", "scenario": "player_floods_ore", "overrides": {"tuning": {"faction_balance_v2": true}}}
+ ],
+ "metrics": ["short_share", "pi_median", "crew_lt1_sites", "item.vorraete.stock_ratio", "lost_units_h", "spread_best"],
+ "verdict": {"days": 7, "min_stable_seeds": 16}
+}

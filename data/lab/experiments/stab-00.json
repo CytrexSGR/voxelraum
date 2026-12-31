@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "stab-00",
+ "title": "Today's economy: baseline against the E8 knobs",
+ "scenario": "baseline",
+ "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {"name": "baseline", "overrides": {}},
+ "treatments": [
+  {"name": "e8_knobs", "scenario": "e8_knobs", "overrides": {}}
+ ],
+ "metrics": ["short_share", "pi_median", "crew_lt1_sites", "item.vorraete.stock_ratio", "item.legierung.stock_ratio", "lost_units_h", "spread_best"],
+ "verdict": {"days": 7, "min_stable_seeds": 8}
+}

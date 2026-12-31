@@ -1,0 +1,98 @@
+{
+ "schema": 1,
+ "id": "stab-01",
+ "title": "Structural candidates: each alone and all together",
+ "scenario": "pre_lab",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "control",
+  "overrides": {}
+ },
+ "treatments": [
+  {
+   "name": "supplier_mode",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1
+    }
+   }
+  },
+  {
+   "name": "spare_partial",
+   "overrides": {
+    "tuning": {
+     "econ_spare_partial": true
+    }
+   }
+  },
+  {
+   "name": "slots_2",
+   "overrides": {
+    "tuning": {
+     "econ_slots_min": 2
+    }
+   }
+  },
+  {
+   "name": "supplies_hubs",
+   "overrides": {
+    "tuning": {
+     "econ_supplies_hubs": true
+    }
+   }
+  },
+  {
+   "name": "regional_works",
+   "overrides": {
+    "tuning": {
+     "econ_regional_works": true
+    }
+   }
+  },
+  {
+   "name": "demand_x2",
+   "overrides": {
+    "tuning": {
+     "econ_demand_mult": 2.0
+    }
+   }
+  },
+  {
+   "name": "all_ac",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_spare_partial": true,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 2.0
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "item.legierung.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 8
+ }
+}

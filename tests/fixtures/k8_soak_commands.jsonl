@@ -1,0 +1,150 @@
+{"cmd":"mine","args":{"until_cargo":1.0},"ok":true,"code":"ok","t":2.93,"tick":176}
+{"cmd":"fly_to","args":{"arrive_speed":0.0,"body":31},"ok":true,"code":"ok","t":11.93,"tick":716}
+{"cmd":"mine","args":{"rock":31,"until_cargo":100.0},"ok":true,"code":"ok","t":22.38,"tick":1343}
+{"cmd":"mine","args":{"rock":31,"until_cargo":100.0},"ok":true,"code":"ok","t":55.15,"tick":3309}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":0.0,"station":"Quotis Trade post","units":0.0},"ok":false,"code":"bad_args","t":58.32,"tick":3499,"reason":"Argument 'station': has characters a station id cannot have."}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":1.0,"station":24.0,"units":100.0},"ok":false,"code":"bad_args","t":61.5,"tick":3690,"reason":"Argument 'station': must be a station id string."}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":0,"station":"s2_0","units":65.0},"ok":true,"code":"ok","t":64.88,"tick":3893}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":0,"station":"s2_1","units":65.0},"ok":true,"code":"ok","t":68.77,"tick":4126}
+{"cmd":"dock","args":{"station":"s2_1"},"ok":true,"code":"ok","t":99.65,"tick":5979}
+{"cmd":"sell","args":{"item":"eisenerz","station":"s2_1","units":65.0},"ok":true,"code":"ok","t":99.67,"tick":5980}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":0,"station":"s2_0","units":65.0},"ok":true,"code":"ok","t":100.1,"tick":6006}
+{"cmd":"sell","args":{"item":"kristallerz","station":"s2_1","units":0.0},"ok":true,"code":"ok","t":104.6,"tick":6276}
+{"cmd":"undock_out","args":{},"ok":true,"code":"ok","t":107.98,"tick":6479}
+{"cmd":"undock","args":{},"ok":true,"code":"ok","t":107.98,"tick":6479}
+{"cmd":"mine","args":{"rock":"31","until_cargo":1000.0},"ok":false,"code":"bad_args","t":110.85,"tick":6651,"reason":"Argument 'rock': must be an integer."}
+{"cmd":"mine","args":{"rock":"31","until_cargo":0.0},"ok":false,"code":"bad_args","t":116.37,"tick":6982,"reason":"Argument 'rock': must be an integer."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":1000.0},"ok":true,"code":"ok","t":117.92,"tick":7075}
+{"cmd":"mine","args":{"rock":31.0,"until_cargo":1000000000.0},"ok":false,"code":"bad_args","t":178.93,"tick":10736,"reason":"Argument 'until_cargo': must be at most 100000.0."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":1000.0},"ok":true,"code":"ok","t":185.48,"tick":11129}
+{"cmd":"cancel_intent","args":{},"ok":true,"code":"ok","t":195.53,"tick":11732}
+{"cmd":"mine","args":{"rock":31,"until_cargo":1000.0},"ok":true,"code":"ok","t":195.53,"tick":11732}
+{"cmd":"mine","args":{"rock":31,"until_cargo":1000.0},"ok":true,"code":"ok","t":224.12,"tick":13447}
+{"cmd":"mine","args":{"rock":31,"until_cargo":1000.0},"ok":true,"code":"ok","t":238.67,"tick":14320}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":1.0,"station":"Quotis Trade post"},"ok":false,"code":"bad_args","t":273.77,"tick":16426,"reason":"Argument 'station': has characters a station id cannot have."}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":0,"station":"s2_0","units":0.0},"ok":true,"code":"ok","t":289.23,"tick":17354}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":0,"station":"s2_1"},"ok":true,"code":"ok","t":301.22,"tick":18073}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":339.0,"tick":20340,"reason":"That rock holds no ore."}
+{"cmd":"dock","args":{"station":"s2_1"},"ok":true,"code":"ok","t":340.32,"tick":20419}
+{"cmd":"sell","args":{"item":"eisenerz","station":"s2_1"},"ok":true,"code":"ok","t":340.33,"tick":20420}
+{"cmd":"undock_out","args":{},"ok":true,"code":"ok","t":345.13,"tick":20708}
+{"cmd":"mine","args":{"rock":"31","until_cargo":0.0},"ok":false,"code":"bad_args","t":345.13,"tick":20708,"reason":"Argument 'rock': must be an integer."}
+{"cmd":"undock","args":{},"ok":true,"code":"ok","t":345.13,"tick":20708}
+{"cmd":"mine","args":{"rock":31},"ok":false,"code":"invalid_target","t":346.67,"tick":20800,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":"31","until_cargo":1000000000.0},"ok":false,"code":"bad_args","t":355.98,"tick":21359,"reason":"Argument 'rock': must be an integer."}
+{"cmd":"mine","args":{"rock":31},"ok":false,"code":"invalid_target","t":358.13,"tick":21488,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":"31","until_cargo":0.0},"ok":false,"code":"bad_args","t":361.12,"tick":21667,"reason":"Argument 'rock': must be an integer."}
+{"cmd":"mine","args":{"rock":31.0,"until_cargo":1000000000.0},"ok":false,"code":"bad_args","t":362.67,"tick":21760,"reason":"Argument 'until_cargo': must be at most 100000.0."}
+{"cmd":"mine","args":{"rock":"31","until_cargo":500.0},"ok":false,"code":"bad_args","t":365.2,"tick":21912,"reason":"Argument 'rock': must be an integer."}
+{"cmd":"mine","args":{"rock":31},"ok":false,"code":"invalid_target","t":366.63,"tick":21998,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":"39","until_cargo":0.0},"ok":false,"code":"bad_args","t":370.03,"tick":22202,"reason":"Argument 'rock': must be an integer."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":1000.0},"ok":false,"code":"invalid_target","t":371.77,"tick":22306,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"until_cargo":100.0},"ok":false,"code":"invalid_target","t":373.82,"tick":22429,"reason":"No rock with ore within 3 km."}
+{"cmd":"mine","args":{"rock":"31","until_cargo":0.0},"ok":false,"code":"bad_args","t":375.55,"tick":22533,"reason":"Argument 'rock': must be an integer."}
+{"cmd":"mine","args":{"rock":31.0,"until_cargo":1000000000.0},"ok":false,"code":"bad_args","t":377.8,"tick":22668,"reason":"Argument 'until_cargo': must be at most 100000.0."}
+{"cmd":"mine","args":{"rock":"31","until_cargo":1000.0},"ok":false,"code":"bad_args","t":380.37,"tick":22822,"reason":"Argument 'rock': must be an integer."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":381.9,"tick":22914,"reason":"That rock holds no ore."}
+{"cmd":"go_sell","args":{"item":"kristallerz","min_price":1.0,"station":"Quotis Trade post","units":0.0},"ok":false,"code":"bad_args","t":384.77,"tick":23086,"reason":"Argument 'station': has characters a station id cannot have."}
+{"cmd":"go_sell","args":{"item":"kristallerz","min_price":1,"station":"s2_0","units":122.0},"ok":true,"code":"ok","t":386.62,"tick":23197}
+{"cmd":"dock","args":{"station":"s2_0"},"ok":true,"code":"ok","t":432.47,"tick":25948}
+{"cmd":"sell","args":{"item":"kristallerz","station":"s2_0","units":122.0},"ok":true,"code":"ok","t":432.48,"tick":25949}
+{"cmd":"go_sell","args":{"item":"kristallerz","min_price":1,"station":"s2_0","units":122.0},"ok":true,"code":"ok","t":432.9,"tick":25974}
+{"cmd":"undock_out","args":{},"ok":true,"code":"ok","t":441.5,"tick":26490}
+{"cmd":"undock","args":{},"ok":true,"code":"ok","t":441.5,"tick":26490}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":0.0,"station":"Quotis Trade post","units":0.0},"ok":false,"code":"bad_args","t":461.62,"tick":27697,"reason":"Argument 'station': has characters a station id cannot have."}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":0.0,"station":24.0,"units":0.0},"ok":false,"code":"bad_args","t":466.58,"tick":27995,"reason":"Argument 'station': must be a station id string."}
+{"cmd":"go_sell","args":{"item":"all","min_price":0,"station":"24","units":0.0},"ok":false,"code":"bad_args","t":474.07,"tick":28444,"reason":"Unknown item."}
+{"cmd":"go_sell","args":{"item":"Eisenerz","min_price":0.0,"station":"Quotis Trade post","units":421.0},"ok":false,"code":"bad_args","t":478.37,"tick":28702,"reason":"Argument 'station': has characters a station id cannot have."}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":0,"station":"s2_0","units":0.0},"ok":true,"code":"ok","t":482.45,"tick":28947}
+{"cmd":"go_sell","args":{"item":"eisenerz","min_price":0,"station":"s2_1","units":0.0},"ok":true,"code":"ok","t":486.97,"tick":29218}
+{"cmd":"mine","args":{"rock":"31","until_cargo":1000000000.0},"ok":false,"code":"bad_args","t":492.18,"tick":29531,"reason":"Argument 'rock': must be an integer."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":495.47,"tick":29728,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":true,"code":"ok","t":497.42,"tick":29845}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":501.18,"tick":30071,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":503.23,"tick":30194,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":505.8,"tick":30348,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":508.18,"tick":30491,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":509.9,"tick":30594,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":515.22,"tick":30913,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":516.97,"tick":31018,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":519.32,"tick":31159,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":521.07,"tick":31264,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":true,"code":"ok","t":522.7,"tick":31362}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":true,"code":"ok","t":526.3,"tick":31578}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":true,"code":"ok","t":530.58,"tick":31835}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":true,"code":"ok","t":534.58,"tick":32075}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":540.42,"tick":32425,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":542.98,"tick":32579,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":544.62,"tick":32677,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":546.25,"tick":32775,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":547.88,"tick":32873,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":549.53,"tick":32972,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":554.25,"tick":33255,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":555.88,"tick":33353,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":557.52,"tick":33451,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":559.15,"tick":33549,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31},"ok":false,"code":"invalid_target","t":564.58,"tick":33875,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":566.22,"tick":33973,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":567.95,"tick":34077,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":570.32,"tick":34219,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":572.17,"tick":34330,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28},"ok":false,"code":"invalid_target","t":579.12,"tick":34747,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":580.75,"tick":34845,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":582.4,"tick":34944,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":100.0},"ok":false,"code":"invalid_target","t":586.9,"tick":35214,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":589.47,"tick":35368,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":593.03,"tick":35582,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":602.37,"tick":36142,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":605.95,"tick":36357,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":610.15,"tick":36609,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":615.88,"tick":36953,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":619.47,"tick":37168,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":623.55,"tick":37413,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":625.92,"tick":37555,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":632.05,"tick":37923,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":636.48,"tick":38189,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":640.67,"tick":38440,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":644.15,"tick":38649,"reason":"That rock holds no ore."}
+{"cmd":"cancel_intent","args":{},"ok":true,"code":"ok","t":658.37,"tick":39502}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":658.38,"tick":39503,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":662.8,"tick":39768,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":671.38,"tick":40283,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":675.17,"tick":40510,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":678.55,"tick":40713,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":680.58,"tick":40835,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":1000.0},"ok":false,"code":"invalid_target","t":684.78,"tick":41087,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":687.15,"tick":41229,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28.0,"until_cargo":1000000000.0},"ok":false,"code":"bad_args","t":693.58,"tick":41615,"reason":"Argument 'until_cargo': must be at most 100000.0."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":100.0},"ok":false,"code":"invalid_target","t":698.3,"tick":41898,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":700.27,"tick":42016,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":704.65,"tick":42279,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":100.0},"ok":false,"code":"invalid_target","t":706.92,"tick":42415,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":710.18,"tick":42611,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":713.05,"tick":42783,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":718.28,"tick":43097,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":722.48,"tick":43349,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":725.45,"tick":43527,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":729.53,"tick":43772,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":733.33,"tick":44000,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":"28","until_cargo":0.0},"ok":false,"code":"bad_args","t":736.93,"tick":44216,"reason":"Argument 'rock': must be an integer."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":739.63,"tick":44378,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":741.63,"tick":44498,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":743.63,"tick":44618,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":745.62,"tick":44737,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":747.45,"tick":44847,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":750.53,"tick":45032,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":754.02,"tick":45241,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":758.72,"tick":45523,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":761.08,"tick":45665,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":763.33,"tick":45800,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":765.38,"tick":45923,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":28,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":773.47,"tick":46408,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":775.2,"tick":46512,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":777.37,"tick":46642,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":779.1,"tick":46746,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":780.83,"tick":46850,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":782.55,"tick":46953,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":784.33,"tick":47060,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":786.07,"tick":47164,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":787.82,"tick":47269,"reason":"That rock holds no ore."}
+{"cmd":"mine","args":{"rock":31,"until_cargo":0.0},"ok":false,"code":"invalid_target","t":790.98,"tick":47459,"reason":"That rock holds no ore."}

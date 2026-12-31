@@ -1,0 +1,175 @@
+{
+ "schema": 1,
+ "id": "stab-03",
+ "title": "Winner under stress: raid, wars, pirates, blockade, floods (paired flood probes)",
+ "scenario": "pre_lab",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "winner_calm",
+  "overrides": {
+   "tuning": {
+    "econ_supplier_mode": 1,
+    "econ_slots_min": 2,
+    "econ_supplies_hubs": true,
+    "econ_regional_works": true,
+    "econ_demand_mult": 1.0,
+    "econ_load": 150.0,
+    "econ_route_hops": 8,
+    "econ_stride": 48
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "raid_supplies",
+   "scenario": "raid_supplies",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "war_ring1",
+   "scenario": "war_ring1",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "pirates_x2",
+   "scenario": "pirates_x2",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "blockade_ring2",
+   "scenario": "blockade_ring2",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "player_floods_ore",
+   "scenario": "player_floods_ore",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "player_floods_steel",
+   "scenario": "player_floods_steel",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "flood_probe_ore",
+   "scenario": "flood_probe_ore",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "flood_probe_steel",
+   "scenario": "flood_probe_steel",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 8
+ }
+}

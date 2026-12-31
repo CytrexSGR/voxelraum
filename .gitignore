@@ -1,0 +1,8 @@
+.godot/
+export/
+__pycache__/
+native/godot-cpp/
+native/.sconsign*
+native/src/*.o
+native/src/*.os
+bin/*template_debug*

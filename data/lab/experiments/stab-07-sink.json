@@ -1,0 +1,268 @@
+{
+ "schema": 1,
+ "id": "stab-07-sink",
+ "title": "S8: consumer-side sink (econ_sink_tau_h 0 / 0.25 / 0.5 / 1.0, overdrive fallback) on the v2 world (faction_balance_v2 + econ_place_v2), seeds 1-16 (plan-sandbox-track S8)",
+ "scenario": "baseline",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "winner_calm",
+  "overrides": {
+   "tuning": {
+    "faction_balance_v2": true,
+    "econ_place_v2": true
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "floods_ore_t0",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "floods_steel_t0",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "probe_ore_t0",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true
+    }
+   },
+   "scenario": "flood_probe_ore"
+  },
+  {
+   "name": "probe_steel_t0",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true
+    }
+   },
+   "scenario": "flood_probe_steel"
+  },
+  {
+   "name": "floods_ore_t025",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.25
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "floods_steel_t025",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.25
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "probe_ore_t025",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.25
+    }
+   },
+   "scenario": "flood_probe_ore"
+  },
+  {
+   "name": "probe_steel_t025",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.25
+    }
+   },
+   "scenario": "flood_probe_steel"
+  },
+  {
+   "name": "calm_t025",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.25
+    }
+   }
+  },
+  {
+   "name": "floods_ore_t05",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.5
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "floods_steel_t05",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.5
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "calm_t05",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.5
+    }
+   }
+  },
+  {
+   "name": "floods_ore_t1",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 1.0
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "floods_steel_t1",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 1.0
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "calm_t1",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 1.0
+    }
+   }
+  },
+  {
+   "name": "floods_ore_od075",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.75
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "floods_steel_od075",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.75
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "probe_ore_od075",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.75
+    }
+   },
+   "scenario": "flood_probe_ore"
+  },
+  {
+   "name": "probe_steel_od075",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.75
+    }
+   },
+   "scenario": "flood_probe_steel"
+  },
+  {
+   "name": "calm_od075",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_sink_tau_h": 0.25,
+     "econ_sink_floor": 0.75
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "item.eisenerz.stock_ratio",
+  "item.stahl.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 16
+ }
+}

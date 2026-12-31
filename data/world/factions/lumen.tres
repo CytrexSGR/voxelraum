@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="FactionDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/galaxy/faction_def.gd" id="1"]
+[ext_resource type="Resource" path="res://data/factions/lumen.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = "lumen"
+display_name = "Lumen"
+description = "Dark hulls drawn in neon. The Lumen keep small galleries scattered across the galaxy and judge a station by how beautiful it is."
+kit = ExtResource("3")
+map_colour = Color(0.95, 0.2, 0.85, 1)
+home_ring = 0
+scattered = true
+hostile = false
+start_reputation = 0
+station_kinds = Array[int]([2])
+mission_kinds = PackedStringArray("showcase", "deliver")
+deliver_items = PackedStringArray("kristall")
+ship_classes = PackedStringArray("fighter", "corvette", "freighter")
+gate_lock_rep = 0
+unlocks = Array[Dictionary]([{"kind": "paint", "price": 0, "ref": "5", "rep": 5}, {"kind": "paint", "price": 0, "ref": "6", "rep": 5}, {"kind": "paint", "price": 0, "ref": "12", "rep": 5}, {"kind": "paint", "price": 0, "ref": "9", "rep": 5}, {"kind": "block", "price": 0, "ref": "GREENHOUSE", "rep": 10}, {"kind": "block", "price": 0, "ref": "NEON", "rep": 15}, {"kind": "kit", "price": 0, "ref": "lumen", "rep": 20}, {"kind": "blueprint", "price": 900, "ref": "light_garden", "rep": 30}])
+blueprint_dir = "res://data/world/blueprints/lumen/"
+sim_role = "scattered"
+relations = {"shipwrights": 10, "cranefolk": 10, "salvagers": 10}
+start_fleet = {"fighter": 3}
+fleet_cap = 15.0
+attack_classes = PackedStringArray()
+aggression = 0.0
+defend_share = 1.0
+income_mult = 0.6
+econ_roles = PackedStringArray("gallery_supplies", "gallery_electronics")

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "smoke",
+ "title": "Smoke: runner end to end (2 arms x 2 seeds x 6 h)",
+ "scenario": "baseline",
+ "seeds": [1, 2],
+ "hours": 6,
+ "sample_s": 600,
+ "control": {"name": "control", "overrides": {}},
+ "treatments": [
+  {"name": "load150", "overrides": {"tuning": {"econ_load": 150.0}}}
+ ],
+ "metrics": ["short_share", "pi_median", "crew_lt1_sites", "item.vorraete.stock_ratio", "lost_units_h", "spread_best"],
+ "verdict": {"days": 1, "min_stable_seeds": 2}
+}

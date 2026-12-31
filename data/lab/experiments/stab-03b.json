@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "id": "stab-03b",
+ "title": "Flood check on the final set: demand x2 on top",
+ "scenario": "pre_lab",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "winner_calm",
+  "overrides": {
+   "tuning": {
+    "econ_supplier_mode": 1,
+    "econ_slots_min": 2,
+    "econ_supplies_hubs": true,
+    "econ_regional_works": true,
+    "econ_demand_mult": 1.0,
+    "econ_load": 150.0,
+    "econ_route_hops": 8,
+    "econ_stride": 48
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "ore_demand_x2",
+   "scenario": "player_floods_ore",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 2.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "steel_demand_x2",
+   "scenario": "player_floods_steel",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 2.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 8
+ }
+}

@@ -1,0 +1,332 @@
+{
+	"alerts": [],
+	"base": {
+		"factories": [
+			{
+				"anchor": [
+					22,
+					20,
+					19
+				],
+				"kind": "refinery",
+				"missing": "eisenerz",
+				"rate_h": 0.0,
+				"state": "waiting"
+			},
+			{
+				"anchor": [
+					22,
+					20,
+					25
+				],
+				"kind": "fabricator",
+				"missing": "",
+				"rate_h": 900.0,
+				"state": "running"
+			}
+		],
+		"id": "home",
+		"keep": {},
+		"orders": [],
+		"storage": {
+			"bauteile": 60.0,
+			"kristall": 119.0,
+			"stahl": 598.0
+		}
+	},
+	"contacts": [
+		{
+			"bearing": [
+				0.44,
+				0.1,
+				-0.89
+			],
+			"closing": 0.0,
+			"dist": 120.9,
+			"faction": "",
+			"hostile": false,
+			"hull_est": 1.0,
+			"id": 15,
+			"kind": "station",
+			"name": "Home station",
+			"targeting_me": false,
+			"threat": "none"
+		},
+		{
+			"bearing": [
+				0.77,
+				-0.14,
+				-0.62
+			],
+			"closing": -4.4,
+			"dist": 344.3,
+			"faction": "salvagers",
+			"hostile": false,
+			"hull_est": 1.0,
+			"id": 19,
+			"kind": "ship",
+			"name": "Salvagers Miner",
+			"targeting_me": false,
+			"threat": "none"
+		},
+		{
+			"bearing": [
+				0.28,
+				0.03,
+				-0.96
+			],
+			"closing": 0.0,
+			"dist": 456.5,
+			"faction": "salvagers",
+			"hostile": false,
+			"hull_est": 1.0,
+			"id": 20,
+			"kind": "ship",
+			"name": "Salvagers Miner",
+			"targeting_me": false,
+			"threat": "none"
+		},
+		{
+			"bearing": [
+				0.11,
+				0.11,
+				-0.99
+			],
+			"closing": -0.5,
+			"dist": 530.9,
+			"faction": "salvagers",
+			"hostile": false,
+			"hull_est": 1.0,
+			"id": 21,
+			"kind": "ship",
+			"name": "Salvagers Corvette",
+			"targeting_me": false,
+			"threat": "none"
+		},
+		{
+			"bearing": [
+				0.78,
+				0.16,
+				-0.6
+			],
+			"closing": -84.1,
+			"dist": 1078.7,
+			"faction": "salvagers",
+			"hostile": false,
+			"hull_est": 1.0,
+			"id": 22,
+			"kind": "ship",
+			"name": "Salvagers Freighter",
+			"targeting_me": false,
+			"threat": "none"
+		}
+	],
+	"driving_local": false,
+	"events": [
+		{
+			"anchor": [
+				22,
+				20,
+				19
+			],
+			"item": "eisenerz",
+			"k": "factory_waiting",
+			"seq": 1,
+			"tick": 15
+		},
+		{
+			"hostile": false,
+			"id": 19,
+			"k": "contact_new",
+			"kind": "ship",
+			"seq": 2,
+			"tick": 22
+		},
+		{
+			"hostile": false,
+			"id": 20,
+			"k": "contact_new",
+			"kind": "ship",
+			"seq": 3,
+			"tick": 40
+		},
+		{
+			"hostile": false,
+			"id": 21,
+			"k": "contact_new",
+			"kind": "ship",
+			"seq": 4,
+			"tick": 70
+		},
+		{
+			"hostile": false,
+			"id": 22,
+			"k": "contact_new",
+			"kind": "ship",
+			"seq": 5,
+			"tick": 100
+		}
+	],
+	"intent": {},
+	"missions_allowed": true,
+	"nav": {
+		"gates": [
+			{
+				"dist": 3582.1,
+				"gid": "g2_0",
+				"id": 18,
+				"open": true,
+				"to": "Lusek",
+				"to_id": 6
+			},
+			{
+				"dist": 4812.4,
+				"gid": "g1_0",
+				"id": 17,
+				"open": true,
+				"to": "Vorand",
+				"to_id": 4
+			},
+			{
+				"dist": 4838.2,
+				"gid": "g0_0",
+				"id": 16,
+				"open": true,
+				"to": "Quotis",
+				"to_id": 2
+			}
+		],
+		"home": true,
+		"rocks": [
+			{
+				"dist": 65.2,
+				"id": 8,
+				"ore": "eisenerz",
+				"radius_m": 6.5
+			},
+			{
+				"dist": 102.1,
+				"id": 12,
+				"ore": "eisenerz",
+				"radius_m": 6.5
+			},
+			{
+				"dist": 147.9,
+				"id": 13,
+				"ore": "eisenerz",
+				"radius_m": 6.5
+			},
+			{
+				"dist": 187.1,
+				"id": 2,
+				"ore": "eisenerz",
+				"radius_m": 12.5
+			},
+			{
+				"dist": 210.7,
+				"id": 1,
+				"ore": "eisenerz",
+				"radius_m": 21.5
+			},
+			{
+				"dist": 251.9,
+				"id": 10,
+				"ore": "eisenerz",
+				"radius_m": 5.5
+			},
+			{
+				"dist": 270.3,
+				"id": 5,
+				"ore": "eisenerz",
+				"radius_m": 14.5
+			},
+			{
+				"dist": 333.0,
+				"id": 4,
+				"ore": "eisenerz",
+				"radius_m": 10.5
+			}
+		],
+		"stations": [
+			{
+				"dist": 120.9,
+				"faction": "",
+				"hostile": false,
+				"id": 15,
+				"kind": "home",
+				"name": "Home station",
+				"services": [
+					"cargo",
+					"build"
+				],
+				"sid": "home"
+			}
+		],
+		"system": "Aerven Sigma",
+		"system_id": 0
+	},
+	"paused": false,
+	"rules": [],
+	"seat": {
+		"id": "local",
+		"kind": "human",
+		"name": "You",
+		"parked": ""
+	},
+	"self": {
+		"alive": true,
+		"cargo": {},
+		"cargo_cap": 450.0,
+		"cargo_free": 450.0,
+		"class": "fighter",
+		"credits": 500,
+		"docked_at": null,
+		"fire_policy": "return",
+		"fwd": [
+			0.0,
+			0.0,
+			-1.0
+		],
+		"goods": {},
+		"hull": 1.0,
+		"id": 14,
+		"in_shuttle": false,
+		"mode": "mining",
+		"ore_cap": 1800.0,
+		"ore_free": 1800.0,
+		"pos": [
+			0.0,
+			0.0,
+			60.0
+		],
+		"shield": 1.0,
+		"shield_state": "up",
+		"speed": 0.0,
+		"thrusters": [
+			46,
+			46
+		],
+		"turret_mode": "auto",
+		"vel": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"weapons": [
+			2,
+			2
+		]
+	},
+	"summary": "Fighter 100% hull, shield 100%.",
+	"t": 2.0,
+	"tick": 121,
+	"untrusted": [
+		{
+			"field": "seat.name",
+			"from": "local",
+			"text": "You",
+			"untrusted": true
+		}
+	],
+	"v": 1
+}

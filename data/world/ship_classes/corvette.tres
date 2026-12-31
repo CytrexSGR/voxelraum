@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ShipClassDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/galaxy/ship_class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "corvette"
+display_name = "Corvette"
+military = true
+length_min_m = 20.0
+length_max_m = 30.0
+voxel_size = 0.5
+npc_cells_max = 3500
+player_level = 2
+player_budget = 4000
+turrets = 2
+lasers = 2
+mining_lasers = 0
+thruster_units_min = 12
+cargo_units = 12
+hp_s = 6
+hp_m = 2
+hp_l = 0
+shield_max = 1
+laser_cap = 8
+jump_drive = false
+sim_roles = PackedStringArray("patrol", "raid", "escort")
+factions = PackedStringArray("cranefolk", "lumen", "pirates", "salvagers", "shipwrights")
+hull_grammar = "wedge"

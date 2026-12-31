@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "id": "baseline",
+ "title": "Baseline",
+ "description": "Economy on, today's defaults, 168 h, seeds 1-8.",
+ "base": "default",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "hours": 168,
+ "overrides": {
+  "tuning": {},
+  "faction_roles": {}
+ },
+ "events": []
+}

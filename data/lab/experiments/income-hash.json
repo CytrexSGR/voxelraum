@@ -1,0 +1,87 @@
+{
+ "schema": 1,
+ "id": "income-hash",
+ "title": "Income knob identity: v3 with econ_price_v2 off (control) against on (treatment), baseline 168 h, seeds 1-16; econ_hash must be equal per seed (docs/plan-income.md step 4 and 9)",
+ "scenario": "baseline",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "v3_price_off",
+  "overrides": {
+   "tuning": {
+    "faction_balance_v2": true,
+    "econ_place_v2": true,
+    "econ_routes_v2": true,
+    "econ_blocked_v2": true,
+    "econ_specialist_mult": 1.0,
+    "econ_start_surplus": 1.0,
+    "econ_serve_v2": true,
+    "econ_route_hops": 10,
+    "econ_x3_exact": true,
+    "econ_arrival_cap": true,
+    "econ_margin": 1.25,
+    "econ_fill_h": 2.0,
+    "econ_price_v2": false,
+    "econ_price_premium": 0.4,
+    "econ_price_depth": 100.0,
+    "econ_route_spread": 3
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "v3",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0,
+     "econ_price_v2": true,
+     "econ_price_premium": 0.4,
+     "econ_price_depth": 100.0,
+     "econ_route_spread": 3
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "item.legierung.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 8
+ }
+}

@@ -1,0 +1,408 @@
+{
+ "schema": 1,
+ "knobs": {
+  "econ_stride": {
+   "min": 6,
+   "max": 48,
+   "step": 1,
+   "applies": "live"
+  },
+  "econ_margin": {
+   "min": 1.0,
+   "max": 1.6,
+   "step": 0.01,
+   "applies": "world"
+  },
+  "econ_f_max": {
+   "min": 3.0,
+   "max": 10.0,
+   "step": 0.5,
+   "applies": "world"
+  },
+  "econ_buffer_h": {
+   "min": 1.0,
+   "max": 12.0,
+   "step": 0.5,
+   "applies": "build"
+  },
+  "econ_need_h": {
+   "min": 2.0,
+   "max": 30.0,
+   "step": 0.5,
+   "applies": "build",
+   "control": true
+  },
+  "econ_cap_mult": {
+   "min": 1.5,
+   "max": 6.0,
+   "step": 0.25,
+   "applies": "build"
+  },
+  "econ_short_frac": {
+   "min": 0.05,
+   "max": 0.5,
+   "step": 0.01,
+   "applies": "live"
+  },
+  "econ_suppliers": {
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "applies": "cache"
+  },
+  "econ_route_hops": {
+   "min": 2,
+   "max": 12,
+   "step": 1,
+   "applies": "cache"
+  },
+  "econ_load": {
+   "min": 10.0,
+   "max": 400.0,
+   "step": 5.0,
+   "applies": "build"
+  },
+  "econ_load_floor": {
+   "min": 0.5,
+   "max": 20.0,
+   "step": 0.5,
+   "applies": "build"
+  },
+  "econ_rate_min": {
+   "min": 0.05,
+   "max": 2.0,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "econ_max_shipments": {
+   "min": 40,
+   "max": 600,
+   "step": 10,
+   "applies": "live"
+  },
+  "econ_s_per_ly": {
+   "min": 2.0,
+   "max": 40.0,
+   "step": 1.0,
+   "applies": "live"
+  },
+  "econ_dwell_s": {
+   "min": 5.0,
+   "max": 180.0,
+   "step": 5.0,
+   "applies": "live"
+  },
+  "econ_risk_base": {
+   "min": 0.0,
+   "max": 0.1,
+   "step": 0.001,
+   "applies": "live",
+   "control": true
+  },
+  "econ_loot_share": {
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.05,
+   "applies": "live"
+  },
+  "econ_player_loot_share": {
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.05,
+   "applies": "live"
+  },
+  "econ_port_fee": {
+   "min": 0.0,
+   "max": 0.3,
+   "step": 0.01,
+   "applies": "live"
+  },
+  "econ_supplier_mode": {
+   "choices": [
+    0,
+    1
+   ],
+   "applies": "cache",
+   "control": true
+  },
+  "econ_spare_partial": {
+   "type": "bool",
+   "applies": "live",
+   "control": true
+  },
+  "econ_slots_min": {
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "applies": "live",
+   "control": true
+  },
+  "econ_site_cap_trade": {
+   "type": "bool",
+   "applies": "live"
+  },
+  "econ_restock_h": {
+   "min": 0.0,
+   "max": 20.0,
+   "step": 0.5,
+   "applies": "live"
+  },
+  "econ_sink_tau_h": {
+   "min": 0.0,
+   "max": 4.0,
+   "step": 0.05,
+   "applies": "live"
+  },
+  "econ_sink_floor": {
+   "min": 0.5,
+   "max": 1.0,
+   "step": 0.05,
+   "applies": "live"
+  },
+  "econ_supplies_hubs": {
+   "type": "bool",
+   "applies": "world",
+   "control": true
+  },
+  "econ_regional_works": {
+   "type": "bool",
+   "applies": "world",
+   "control": true
+  },
+  "econ_place_v2": {
+   "type": "bool",
+   "applies": "world"
+  },
+  "econ_x3_exact": {
+   "type": "bool",
+   "applies": "live"
+  },
+  "econ_routes_v2": {
+   "type": "bool",
+   "applies": "world"
+  },
+  "econ_blocked_v2": {
+   "type": "bool",
+   "applies": "world"
+  },
+  "econ_specialist_mult": {
+   "min": 1.0,
+   "max": 4.0,
+   "step": 0.25,
+   "applies": "world"
+  },
+  "econ_start_surplus": {
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.25,
+   "applies": "world"
+  },
+  "econ_serve_v2": {
+   "type": "bool",
+   "applies": "world"
+  },
+  "econ_arrival_cap": {
+   "type": "bool",
+   "applies": "world"
+  },
+  "econ_fill_h": {
+   "min": 0.0,
+   "max": 4.0,
+   "step": 0.5,
+   "applies": "world"
+  },
+  "econ_price_v2": {
+   "type": "bool",
+   "applies": "live"
+  },
+  "econ_price_premium": {
+   "min": 0.0,
+   "max": 0.6,
+   "step": 0.05,
+   "applies": "live"
+  },
+  "econ_price_depth": {
+   "min": 0.0,
+   "max": 300.0,
+   "step": 10.0,
+   "applies": "live"
+  },
+  "econ_detour": {
+   "type": "bool",
+   "applies": "world"
+  },
+  "econ_detour_frac": {
+   "min": 0.05,
+   "max": 1.0,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "econ_route_spread": {
+   "min": 0,
+   "max": 32,
+   "step": 1,
+   "applies": "world"
+  },
+  "econ_demand_mult": {
+   "min": 1.0,
+   "max": 4.0,
+   "step": 0.25,
+   "applies": "world",
+   "control": true
+  },
+  "econ_export_mult": {
+   "min": 1.0,
+   "max": 6.0,
+   "step": 0.5,
+   "applies": "world"
+  },
+  "faction_balance_v2": {
+   "type": "bool",
+   "applies": "world"
+  },
+  "v2_rebuild_discount": {
+   "min": 0.0,
+   "max": 0.9,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "v2_growth_cap": {
+   "min": 1.0,
+   "max": 4.0,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "v2_weak_income_bonus": {
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "v2_attack_escalation": {
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "v2_attack_mult": {
+   "min": 1.0,
+   "max": 3.0,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "v2_start_share": {
+   "min": 0.05,
+   "max": 0.5,
+   "step": 0.01,
+   "applies": "world"
+  },
+  "v2_capture_mult": {
+   "min": 1.0,
+   "max": 3.0,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "v2_flip_protect_h": {
+   "min": 0.25,
+   "max": 4.0,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "v2_siege_after": {
+   "min": 0,
+   "max": 12,
+   "step": 1,
+   "applies": "world"
+  },
+  "v2_siege_margin": {
+   "min": 1.0,
+   "max": 2.0,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "v2_siege_defender_min": {
+   "min": 0.0,
+   "max": 1.5,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "v2_siege_gap_h": {
+   "min": 0.0,
+   "max": 24.0,
+   "step": 0.25,
+   "applies": "world"
+  },
+  "v2_siege_min_systems": {
+   "min": 0,
+   "max": 12,
+   "step": 1,
+   "applies": "world"
+  },
+  "v2_build_reserve": {
+   "min": 0.0,
+   "max": 0.5,
+   "step": 0.01,
+   "applies": "world"
+  },
+  "v2_siege_share": {
+   "min": 0.1,
+   "max": 1.0,
+   "step": 0.05,
+   "applies": "world"
+  },
+  "v2_expand_fill": {
+   "min": 0.0,
+   "max": 3.0,
+   "step": 0.01,
+   "applies": "world"
+  },
+  "v2_expand_per_h": {
+   "min": 0.0,
+   "max": 0.5,
+   "step": 0.005,
+   "applies": "world"
+  },
+  "v2_growth_cap_abs": {
+   "min": 0.0,
+   "max": 5.0,
+   "step": 0.01,
+   "applies": "world"
+  }
+ },
+ "faction_roles": {
+  "applies": "world"
+ },
+ "arms": {
+  "v3": {
+   "_doc": "ES1 (docs/plan-econ-stability.md): the overrides of the v3 arm (the plan's list plus econ_x3_exact, which its X3 acceptance needs, econ_margin 1.25 and econ_arrival_cap, which step 9 measured; docs/plan-steel.md adds econ_fill_h 2.0: a load carries at most target + 2 h of net use, which brings steel and ore to 8/8 post-flood recovery in and out of sample; the re-export rule tried beside it was measured and dropped, decisions.md, 2026-12-14 S8 steel recovery and blockade arm; econ_route_spread 3 spreads the cold-start and flip-time route rebuilds over several ticks, decisions.md, 2026-12-14 econ tick spikes; econ_detour true lets a consumer whose routes are blocked by a war take a load from a spare producer over a path around the systems hostile to the PRODUCER's owner, docs/plan-spiral.md, decisions.md 2026-12-15 v3 spirals and blockade detour; econ_detour_frac 0.5 serves only consumers below half their target: at 1.0 the detour topped up consumers between 0.5 and 1.0 of target in the sink worlds and turned S8 ore red, at 0.5 the ore sink arms send no detour load (S8 ore 8/8 and 8/8) while the spirals stay gone, decisions.md 2026-12-15 spiral follow-up). Experiments inline this block (JSON has no include); docs/plan-income.md adds econ_price_v2 true, econ_price_premium 0.40 and econ_price_depth 100: the price mapping `EconSim.stock_resp` gives a new player on the v3 world about the income main gives (poor bot, 8 h, seeds 1-3: 15717 / 12099 / 17726 cr/h against 15775 / 7888 / 5361), and prices do not feed NPC dispatch, so econ_hash is unchanged (tests/test_econ_price_v2.gd). Experiments inline this block (JSON has no include); tests/test_lab_core.gd checks that every arm of stab-08, stab-09-sink, soak-a-v3 and soak-a-v3-oos holds it.",
+   "tuning": {
+    "faction_balance_v2": true,
+    "econ_place_v2": true,
+    "econ_x3_exact": true,
+    "econ_routes_v2": true,
+    "econ_blocked_v2": true,
+    "econ_specialist_mult": 1.0,
+    "econ_start_surplus": 1.0,
+    "econ_serve_v2": true,
+    "econ_arrival_cap": true,
+    "econ_margin": 1.25,
+    "econ_fill_h": 2.0,
+    "econ_price_v2": true,
+    "econ_price_premium": 0.4,
+    "econ_price_depth": 100.0,
+    "econ_route_hops": 10,
+    "econ_route_spread": 3,
+    "econ_detour": true,
+    "econ_detour_frac": 0.5
+   }
+  },
+  "fbal": {
+   "_doc": "Faction balance out of sample (docs/plan-fbal.md, docs/decisions.md 2026-12-14 faction balance out of sample): the three values that make A3-A7 pass 16/16 on all six arms of soak-a-v3 and soak-a-v3-oos. They sit on top of the v3 block (faction_balance_v2 true) and are the S13 flip list for the faction side; soak-a-v3.json and soak-a-v3-oos.json run them in every arm, tests/test_lab_core.gd checks that.",
+   "tuning": {
+    "v2_expand_fill": 1.4,
+    "v2_growth_cap_abs": 2.4,
+    "v2_expand_per_h": 0.05
+   }
+  }
+ }
+}

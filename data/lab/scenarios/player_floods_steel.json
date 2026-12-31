@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "id": "player_floods_steel",
+ "title": "Player floods steel",
+ "description": "One refinery block sells 1800 steel per hour at the nearest market that holds it, hour 12 to 84.",
+ "base": "baseline",
+ "overrides": {
+  "tuning": {},
+  "faction_roles": {}
+ },
+ "events": [
+  {
+   "id": "flood",
+   "at_h": 12,
+   "until_h": 84,
+   "type": "player_sell",
+   "where": {
+    "near_home": 1
+   },
+   "item": "stahl",
+   "units_h": 1800
+  }
+ ]
+}

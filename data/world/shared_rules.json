@@ -1,0 +1,18 @@
+{
+	"version": 1,
+	"home": {"rebuild_after_s": 120},
+	"ships": {"return_after_s": 120, "unpark_after_s": 300, "unpark_per_hour": 3},
+	"errands": {"hold_s": 1200, "mine_load": 50, "guard_range_m": 2000, "refusals_end": 3, "leave_out_s": 600, "model_every_s": 60, "visit_every_s": 1800},
+	"store": {"rest_at_steel": 3000, "ore_cap": 4000, "factory_ceiling": {"bauteile": 500, "kristall": 1000}},
+	"rocks": {"empty_below": 0.5, "regrow_s": 1200, "regrow_clear_m": 400, "drift_m": 600, "quota": 50, "quota_window_s": 200, "field_floor": 0.333},
+	"news_rows": 5,
+	"roles": {
+		"resident": ["catalog", "status", "report", "say", "fly_to", "follow", "hold", "go_dock", "undock_out", "dock", "undock", "cancel_intent", "fire_policy", "set_rule", "clear_rule", "ready", "mine", "attack", "flee", "set_mode", "move_cargo", "world"],
+		"deputy": ["catalog", "status", "report", "say", "fly_to", "follow", "hold", "go_dock", "undock_out", "dock", "undock", "cancel_intent", "fire_policy", "set_rule", "clear_rule", "ready", "mine", "attack", "flee", "set_mode", "move_cargo", "world", "build.place", "build.paint", "buy", "sell", "go_buy", "go_sell", "errand"],
+		"guest": []
+	},
+	"args": {
+		"resident": {"move_cargo": {"to": ["station"]}},
+		"deputy": {"build.place": {"target": ["station"]}, "build.paint": {"target": ["station"]}}
+	}
+}

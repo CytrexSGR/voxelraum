@@ -1,0 +1,7 @@
+{
+  "shipwrights": {"laser": {"range_m": 1.1}},
+  "cranefolk": {"kinetic": {"amount": 1.1}},
+  "salvagers": {"missile": {"reload_s": 0.9}},
+  "lumen": {"shield": {"regen": 1.1}},
+  "pirates": {"kinetic": {"rate": 1.1, "range_m": 0.9}}
+}

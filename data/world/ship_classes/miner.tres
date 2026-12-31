@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ShipClassDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/galaxy/ship_class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "miner"
+display_name = "Miner"
+military = false
+length_min_m = 20.0
+length_max_m = 40.0
+voxel_size = 0.5
+npc_cells_max = 3000
+player_level = 2
+player_budget = 4000
+turrets = 0
+lasers = 0
+mining_lasers = 2
+thruster_units_min = 12
+cargo_units = 24
+hp_s = 3
+hp_m = 0
+hp_l = 0
+shield_max = 0
+jump_drive = false
+sim_roles = PackedStringArray("mining")
+factions = PackedStringArray("cranefolk", "salvagers")
+hull_grammar = "drill"

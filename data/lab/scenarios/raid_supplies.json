@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "id": "raid_supplies",
+ "title": "Supplies raid",
+ "description": "Bench scenario R: from hour 8 every supplies shipment into the busiest consumer is lost for 2 h.",
+ "base": "baseline",
+ "overrides": {
+  "tuning": {},
+  "faction_roles": {}
+ },
+ "events": [
+  {
+   "id": "raid",
+   "at_h": 8,
+   "until_h": 10,
+   "type": "raid_route",
+   "item": "vorraete"
+  }
+ ]
+}

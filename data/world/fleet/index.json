@@ -1,0 +1,24 @@
+[
+ {
+  "file": "pirates_cruiser.json",
+  "name": "pirates_cruiser",
+  "class": "cruiser",
+  "factions": [
+   "pirates"
+  ],
+  "length_m": 100.0,
+  "cells": 10974,
+  "mirrored": true
+ },
+ {
+  "file": "shipwrights_cruiser.json",
+  "name": "shipwrights_cruiser",
+  "class": "cruiser",
+  "factions": [
+   "shipwrights"
+  ],
+  "length_m": 100.0,
+  "cells": 10461,
+  "mirrored": true
+ }
+]

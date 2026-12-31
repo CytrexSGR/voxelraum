@@ -1,0 +1,49 @@
+{
+	"version": 1,
+	"contracts": [
+		{
+			"id": "cranefolk_freight",
+			"template": "hauler",
+			"faction": "cranefolk",
+			"title": "Girder freighter",
+			"text": "The Cranefolk yards need a hull that carries steel and still gets moving.",
+			"reward_cr": 800,
+			"reward_rep": 10,
+			"requires": [
+				{"stat": "blocks", "min": 600},
+				{"stat": "cargo", "min": 40},
+				{"stat": "accel", "min": 3.0}
+			]
+		},
+		{
+			"id": "shipwrights_gunboat",
+			"template": "gunboat",
+			"faction": "shipwrights",
+			"title": "Yard gunboat",
+			"text": "The Shipwrights want an armoured hull with real teeth for their patrol lanes.",
+			"reward_cr": 1500,
+			"reward_rep": 15,
+			"requires": [
+				{"stat": "turrets", "min": 4},
+				{"stat": "dps", "min": 1000},
+				{"stat": "hp", "min": 40000},
+				{"stat": "accel", "min": 3.0}
+			]
+		},
+		{
+			"id": "lumen_courier",
+			"template": "shielded",
+			"faction": "lumen",
+			"title": "Shielded courier",
+			"text": "Lumen couriers carry fragile cargo: a quick, compact ship behind a shield.",
+			"reward_cr": 1000,
+			"reward_rep": 10,
+			"requires": [
+				{"stat": "blocks", "min": 250},
+				{"stat": "length", "max": 22.0},
+				{"stat": "shield", "min": 2000},
+				{"stat": "accel", "min": 8.0}
+			]
+		}
+	]
+}

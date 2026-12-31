@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": "pirates_x2",
+ "title": "Pirates doubled",
+ "description": "Loss risk x2 everywhere from hour 24 to 72.",
+ "base": "baseline",
+ "overrides": {
+  "tuning": {},
+  "faction_roles": {}
+ },
+ "events": [
+  {
+   "id": "pir",
+   "at_h": 24,
+   "until_h": 72,
+   "type": "pirates",
+   "mult": 2.0,
+   "where": "all"
+  }
+ ]
+}

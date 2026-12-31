@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "id": "e8_knobs",
+ "title": "E8 knobs",
+ "description": "The nine knob changes and three faction role sets of the unmerged branch e8-balance-switch-on (economy on and income coupling left out).",
+ "base": "baseline",
+ "overrides": {
+  "tuning": {
+   "econ_stride": 30,
+   "econ_margin": 1.19,
+   "econ_need_h": 10.0,
+   "econ_cap_mult": 3.0,
+   "econ_suppliers": 6,
+   "econ_route_hops": 8,
+   "econ_load": 150.0,
+   "econ_s_per_ly": 10.0,
+   "econ_dwell_s": 30.0
+  },
+  "faction_roles": {
+   "cranefolk": [
+    "alloy",
+    "electronics"
+   ],
+   "salvagers": [
+    "munitions",
+    "salvage",
+    "alloy"
+   ],
+   "shipwrights": [
+    "electronics",
+    "yard_x2",
+    "alloy"
+   ]
+  }
+ },
+ "events": []
+}

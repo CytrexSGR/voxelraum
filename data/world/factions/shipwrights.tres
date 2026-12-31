@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="FactionDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/galaxy/faction_def.gd" id="1"]
+[ext_resource type="Resource" path="res://data/factions/shipwrights.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = "shipwrights"
+display_name = "Shipwrights"
+description = "Builders of smooth white-blue hulls with the biggest yards in the galactic core. They sell kits and ship designs to captains they trust, and guard their core with capital ships."
+kit = ExtResource("3")
+map_colour = Color(0.55, 0.75, 1.0, 1)
+home_ring = 6
+scattered = false
+hostile = false
+start_reputation = 0
+station_kinds = Array[int]([1, 2, 0])
+mission_kinds = PackedStringArray("ship_order", "haul")
+deliver_items = PackedStringArray("bauteile", "titan")
+ship_classes = PackedStringArray("corvette", "frigate", "cruiser", "capital", "freighter")
+gate_lock_rep = 20
+unlocks = Array[Dictionary]([{"kind": "blueprint", "price": 600, "ref": "frigate", "rep": 5}, {"kind": "kit", "price": 0, "ref": "shipwrights", "rep": 15}, {"kind": "block", "price": 0, "ref": "ELECTRONICS_FAB", "rep": 15}, {"kind": "block", "price": 0, "ref": "THRUSTER_L", "rep": 25}, {"kind": "block", "price": 0, "ref": "JUMP_DRIVE", "rep": 30}, {"kind": "block", "price": 0, "ref": "CARGO_L", "rep": 40}, {"kind": "blueprint", "price": 2500, "ref": "hauler", "rep": 50}])
+blueprint_dir = "res://data/world/blueprints/shipwrights/"
+sim_role = "territorial"
+relations = {"cranefolk": 30, "salvagers": -25, "lumen": 20}
+start_fleet = {"frigate": 3, "corvette": 4, "cruiser": 1}
+fleet_cap = 84.0
+attack_classes = PackedStringArray("corvette", "frigate", "cruiser")
+aggression = 0.3
+defend_share = 0.4
+income_mult = 1.2
+econ_roles = PackedStringArray("electronics", "yard_x2")
+head_creed = "Proud and patient. Guard the core, buy peace early, punish betrayal."

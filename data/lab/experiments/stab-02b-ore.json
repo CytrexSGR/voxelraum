@@ -1,0 +1,132 @@
+{
+ "schema": 1,
+ "id": "stab-02b-ore",
+ "title": "Flood screen (ore): what keeps the NPC lines running",
+ "scenario": "pre_lab",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "noflood",
+  "scenario": "flood_probe_ore",
+  "overrides": {
+   "tuning": {
+    "econ_supplier_mode": 1,
+    "econ_slots_min": 2,
+    "econ_supplies_hubs": true,
+    "econ_regional_works": true,
+    "econ_demand_mult": 2.0,
+    "econ_load": 150.0,
+    "econ_route_hops": 8,
+    "econ_stride": 48
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "flood",
+   "scenario": "player_floods_ore",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 2.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "site_cap",
+   "scenario": "player_floods_ore",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 2.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_site_cap_trade": true
+    }
+   }
+  },
+  {
+   "name": "export_x3",
+   "scenario": "player_floods_ore",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 2.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_export_mult": 3.0
+    }
+   }
+  },
+  {
+   "name": "demand_x4",
+   "scenario": "player_floods_ore",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 4.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "all_b",
+   "scenario": "player_floods_ore",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 4.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_site_cap_trade": true,
+     "econ_export_mult": 3.0
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "lost_units_h",
+  "spread_best",
+  "item.eisenerz.stock_ratio",
+  "item.eisenerz.price_med"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 8
+ }
+}

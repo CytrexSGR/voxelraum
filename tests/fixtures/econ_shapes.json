@@ -1,0 +1,14 @@
+{
+	"_doc": "Frozen dict shapes of the economy (docs/plan-economy.md data model; the same text sits as doc comments in src/sim/econ_sim.gd). One example of each. Adding keys is allowed, renaming a key or changing its meaning is not. tests/test_econ_data.gd checks the real code against this file.",
+	"ctx": {"now": 12345.0, "home_offers": {"home": {"sys": 0, "rows": {"stahl": {"side": "sell", "units": 40.0, "price": 10}, "legierung": {"side": "buy", "units": 25.0, "price": 0}}}}},
+	"offer": {"sys": 0, "rows": {"stahl": {"side": "sell", "units": 40.0, "price": 10}}},
+	"step_result": {
+		"pickups": {"home": [{"item": "stahl", "units": -40.0, "credits": 400, "shipment": 7}]},
+		"losses": [{"id": 7, "sid": 3, "item": "stahl", "units": 40.0, "cause": "pirates", "base_id": "home"}],
+		"shortages": [{"sid": 3, "item": "vorraete", "short": true}]
+	},
+	"shipment": {"id": 7, "item": "stahl", "units": 40.0, "owner": "home", "from_sid": 3, "to_sid": 0, "route": [3, 5, 0], "hop": 1, "enter": 100.0, "leave": 190.0},
+	"shipments_in_entry": {"id": 7, "item": "stahl", "units": 40.0, "owner": "home", "from_sid": 3, "to_sid": 0, "hop": 1, "prev_sys": 3, "next_sys": 0, "enter": 100.0, "leave": 190.0, "loss_roll": false},
+	"flows_entry": {"a": 3, "b": 5, "item": "stahl", "units_h": 12.0, "lost_h": 0.5},
+	"site_state": {"stock": {"stahl": 12.0}, "t": 100.0, "made_v": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "full_v": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "nominal_v": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "unmet": {}}
+}

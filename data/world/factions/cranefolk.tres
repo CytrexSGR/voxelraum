@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="FactionDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/galaxy/faction_def.gd" id="1"]
+[ext_resource type="Resource" path="res://data/factions/cranefolk.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = "cranefolk"
+display_name = "Cranefolk"
+description = "Gantry-builders in grey lattice and hazard yellow. They raise stations and repair gates, and teach anchors and booms to those who haul steel and titanium for them."
+kit = ExtResource("3")
+map_colour = Color(0.95, 0.75, 0.1, 1)
+home_ring = 3
+scattered = false
+hostile = false
+start_reputation = 0
+station_kinds = Array[int]([2, 0, 1])
+mission_kinds = PackedStringArray("deliver", "haul", "repair_gate")
+deliver_items = PackedStringArray("stahl", "titan")
+ship_classes = PackedStringArray("corvette", "frigate", "freighter", "miner", "tug")
+gate_lock_rep = 10
+unlocks = Array[Dictionary]([{"kind": "block", "price": 0, "ref": "GIRDER", "rep": 5}, {"kind": "block", "price": 0, "ref": "FOUNDRY", "rep": 10}, {"kind": "block", "price": 0, "ref": "BOOM", "rep": 15}, {"kind": "kit", "price": 0, "ref": "cranefolk", "rep": 20}, {"kind": "block", "price": 0, "ref": "ANCHOR", "rep": 25}, {"kind": "blueprint", "price": 900, "ref": "crane_spire", "rep": 30}, {"kind": "blueprint", "price": 2000, "ref": "anchor_ring", "rep": 50}])
+blueprint_dir = "res://data/world/blueprints/cranefolk/"
+sim_role = "territorial"
+relations = {"shipwrights": 30, "salvagers": -40, "lumen": 10}
+start_fleet = {"corvette": 5, "frigate": 2}
+fleet_cap = 44.0
+attack_classes = PackedStringArray("corvette", "frigate")
+aggression = 0.5
+defend_share = 0.45
+income_mult = 1.0
+econ_roles = PackedStringArray("alloy")
+head_creed = "Order, lanes, long contracts. Keep your word; war is a cost."

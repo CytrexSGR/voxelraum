@@ -1,0 +1,146 @@
+{
+ "schema": 1,
+ "id": "steel-ablation",
+ "title": "Steel plan step 5: fill only (econ_fill_h 2.0, no re-export), tau 0.25, floods and same-sink probes, post-flood recovery only (110 h, the first 110 h of stab-09-sink are identical)",
+ "scenario": "baseline",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16
+ ],
+ "hours": 110,
+ "sample_s": 600,
+ "control": {
+  "name": "winner_calm",
+  "overrides": {
+   "tuning": {
+    "faction_balance_v2": true,
+    "econ_place_v2": true,
+    "econ_routes_v2": true,
+    "econ_blocked_v2": true,
+    "econ_specialist_mult": 1.0,
+    "econ_start_surplus": 1.0,
+    "econ_serve_v2": true,
+    "econ_route_hops": 10,
+    "econ_x3_exact": true,
+    "econ_arrival_cap": true,
+    "econ_margin": 1.25,
+    "econ_fill_h": 2.0,
+    "econ_reexport": true
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "floods_ore_t025",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_sink_tau_h": 0.25,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "floods_steel_t025",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_sink_tau_h": 0.25,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "probe_ore_t025",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_sink_tau_h": 0.25,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0
+    }
+   },
+   "scenario": "flood_probe_ore"
+  },
+  {
+   "name": "probe_steel_t025",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_sink_tau_h": 0.25,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0
+    }
+   },
+   "scenario": "flood_probe_steel"
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "item.eisenerz.stock_ratio",
+  "item.stahl.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 16
+ }
+}

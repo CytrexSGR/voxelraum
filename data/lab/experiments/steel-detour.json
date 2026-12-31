@@ -1,0 +1,165 @@
+{
+ "schema": 1,
+ "id": "steel-detour",
+ "title": "Steel plan step 9: the soak-a-v3 arms with econ_detour on (every arm); compare blockade_ring2 and war_ring1 with the same arms of soak-a-v3 (docs/plan-steel.md)",
+ "scenario": "baseline",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "winner_calm",
+  "overrides": {
+   "tuning": {
+    "faction_balance_v2": true,
+    "econ_place_v2": true,
+    "econ_routes_v2": true,
+    "econ_blocked_v2": true,
+    "econ_specialist_mult": 1.0,
+    "econ_start_surplus": 1.0,
+    "econ_serve_v2": true,
+    "econ_route_hops": 10,
+    "econ_x3_exact": true,
+    "econ_arrival_cap": true,
+    "econ_margin": 1.25,
+    "econ_fill_h": 2.0,
+    "econ_detour": true
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "raid_supplies",
+   "scenario": "raid_supplies",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0,
+     "econ_detour": true
+    }
+   }
+  },
+  {
+   "name": "war_ring1",
+   "scenario": "war_ring1",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0,
+     "econ_detour": true
+    }
+   }
+  },
+  {
+   "name": "pirates_x2",
+   "scenario": "pirates_x2",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0,
+     "econ_detour": true
+    }
+   }
+  },
+  {
+   "name": "blockade_ring2",
+   "scenario": "blockade_ring2",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0,
+     "econ_detour": true
+    }
+   }
+  },
+  {
+   "name": "player_floods_ore",
+   "scenario": "player_floods_ore",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_x3_exact": true,
+     "econ_arrival_cap": true,
+     "econ_margin": 1.25,
+     "econ_fill_h": 2.0,
+     "econ_detour": true
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 16
+ }
+}

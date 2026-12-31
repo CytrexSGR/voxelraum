@@ -1,0 +1,133 @@
+{
+ "schema": 1,
+ "id": "es1-capacity",
+ "title": "ES1 step 9 probe: what lifts the war-isolated regions of the v3 world (seeds 2, 3, 11, 16 failed X1 in stab-08, 1 and 9 are references): supply margin and partial spare loads",
+ "scenario": "baseline",
+ "seeds": [
+  2,
+  3,
+  11,
+  16,
+  1,
+  9
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "v3",
+  "overrides": {
+   "tuning": {
+    "faction_balance_v2": true,
+    "econ_place_v2": true,
+    "econ_x3_exact": true,
+    "econ_routes_v2": true,
+    "econ_blocked_v2": true,
+    "econ_specialist_mult": 1.0,
+    "econ_start_surplus": 1.0,
+    "econ_serve_v2": true,
+    "econ_route_hops": 10
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "margin125",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_margin": 1.25
+    }
+   }
+  },
+  {
+   "name": "margin135",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_margin": 1.35
+    }
+   }
+  },
+  {
+   "name": "margin150",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_margin": 1.5
+    }
+   }
+  },
+  {
+   "name": "partial",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_spare_partial": true
+    }
+   }
+  },
+  {
+   "name": "partial_m135",
+   "overrides": {
+    "tuning": {
+     "faction_balance_v2": true,
+     "econ_place_v2": true,
+     "econ_x3_exact": true,
+     "econ_routes_v2": true,
+     "econ_blocked_v2": true,
+     "econ_specialist_mult": 1.0,
+     "econ_start_surplus": 1.0,
+     "econ_serve_v2": true,
+     "econ_route_hops": 10,
+     "econ_spare_partial": true,
+     "econ_margin": 1.35
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "item.legierung.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 6
+ }
+}

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ShipClassDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/galaxy/ship_class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "cruiser"
+display_name = "Cruiser"
+military = true
+length_min_m = 80.0
+length_max_m = 120.0
+voxel_size = 1.0
+npc_cells_max = 18000
+player_level = 4
+player_budget = 30000
+turrets = 8
+lasers = 0
+mining_lasers = 0
+thruster_units_min = 48
+cargo_units = 45
+hp_s = 10
+hp_m = 8
+hp_l = 2
+shield_max = 3
+laser_cap = 18
+jump_drive = false
+sim_roles = PackedStringArray("guard", "raid")
+factions = PackedStringArray("pirates", "shipwrights")
+hull_grammar = "spine"

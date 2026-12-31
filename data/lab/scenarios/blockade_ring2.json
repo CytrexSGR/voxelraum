@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "id": "blockade_ring2",
+ "title": "Blockade of ring 2",
+ "description": "Ring 2 is closed to every shipment from hour 6 to 30.",
+ "base": "baseline",
+ "overrides": {
+  "tuning": {},
+  "faction_roles": {}
+ },
+ "events": [
+  {
+   "id": "blk",
+   "at_h": 6,
+   "until_h": 30,
+   "type": "blockade",
+   "where": {
+    "ring": 2
+   }
+  }
+ ]
+}

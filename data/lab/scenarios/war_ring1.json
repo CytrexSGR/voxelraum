@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": "war_ring1",
+ "title": "War over ring 1",
+ "description": "Every pair of factions that own ring 1 systems goes to war at hour 2.",
+ "base": "baseline",
+ "overrides": {
+  "tuning": {},
+  "faction_roles": {}
+ },
+ "events": [
+  {
+   "id": "war",
+   "at_h": 2,
+   "type": "war",
+   "where": {
+    "ring": 1
+   }
+  }
+ ]
+}

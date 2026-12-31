@@ -1,0 +1,71 @@
+{
+  "tiers": [
+    {"name": "Grey", "color": "#9AA0A6", "main": 1.0, "drawback": 1.0, "value": 1.0, "made": "Made in your own workshop",
+      "bill": {}},
+    {"name": "Green", "color": "#4FD964", "main": 1.05, "drawback": 1.0, "value": 2.5, "made": "Made in your own workshop",
+      "bill": {"bauteile": 10}},
+    {"name": "Yellow", "color": "#F2C230", "main": 1.10, "drawback": 0.8, "value": 6.0,
+      "made": "Made in your own workshop with a bought plan", "bill": {"legierung": 15, "elektronik": 5}},
+    {"name": "Red", "color": "#E8413A", "main": 1.16, "drawback": 0.6, "value": 15.0,
+      "made": "Made in your own workshop with a recovered plan and pirate tech",
+      "bill": {"elektronik": 20, "titan": 30, "pirate_tech": 5}},
+    {"name": "Purple", "color": "#A55BE0", "main": 1.24, "drawback": 0.4, "value": 40.0,
+      "made": "Made in your own workshop with a relic plan and relic cores",
+      "bill": {"elektronik": 40, "iridium": 20, "pirate_tech": 10, "relic_core": 1}}
+  ],
+  "bill_scale": {"S": 0.4, "M": 1.0, "L": 2.5},
+  "materials": {"pirate_tech": {"value": 120, "volume": 1}, "relic_core": {"value": 4000, "volume": 1},
+    "outpost_kit": {"value": 0, "volume": 120, "name": "Outpost kit"}},
+  "bases": {
+    "laser_s": {"name": "Laser S", "size": "S", "family": "laser", "block": "LASER_M", "def": "laser_s", "volume": 5},
+    "laser_m": {"name": "Laser M", "size": "M", "family": "laser", "block": "TURRET", "def": "laser_m", "volume": 20},
+    "laser_l": {"name": "Laser L", "size": "L", "family": "laser", "block": "LASER_L", "def": "laser_l", "volume": 60},
+    "cannon_s": {"name": "Cannon S", "size": "S", "family": "kinetic", "block": "CANNON_S", "def": "cannon_s", "volume": 5},
+    "cannon_m": {"name": "Cannon M", "size": "M", "family": "kinetic", "block": "CANNON_M", "def": "cannon_m", "volume": 20},
+    "rail_l": {"name": "Railgun L", "size": "L", "family": "kinetic", "block": "RAIL_L", "def": "rail_l", "volume": 60},
+    "missile_s": {"name": "Missile S", "size": "S", "family": "missile", "block": "MISSILE_S", "def": "missile_s", "volume": 5},
+    "missile_m": {"name": "Missile M", "size": "M", "family": "missile", "block": "MISSILE_M", "def": "missile_m", "volume": 20},
+    "torpedo_l": {"name": "Torpedo L", "size": "L", "family": "missile", "block": "TORPEDO_L", "def": "torpedo_l", "volume": 60},
+    "pd_s": {"name": "Point Defense S", "size": "S", "family": "pd", "block": "PD_S", "def": "pd_s", "volume": 5},
+    "flak_m": {"name": "Flak M", "size": "M", "family": "pd", "block": "FLAK_M", "def": "flak_m", "volume": 20},
+    "mining_laser": {"name": "Mining Laser S", "size": "S", "family": "mining", "block": "LASER_M", "def": "laser_s", "volume": 5},
+    "shield_m": {"name": "Shield M", "size": "M", "family": "shield", "block": "SHIELD_M", "volume": 30},
+    "shield_l": {"name": "Shield L", "size": "L", "family": "shield", "block": "SHIELD_L", "volume": 90},
+    "thruster_m": {"name": "Thruster M", "size": "M", "family": "thruster", "block": "THRUSTER_M", "volume": 20},
+    "thruster_l": {"name": "Thruster L", "size": "L", "family": "thruster", "block": "THRUSTER_L", "volume": 60},
+    "cargo_m": {"name": "Cargo Hold M", "size": "M", "family": "cargo", "block": "CARGO_M", "volume": 40},
+    "cargo_l": {"name": "Cargo Hold L", "size": "L", "family": "cargo", "block": "CARGO_L", "volume": 120}
+  },
+  "later": {
+    "reactor_m": {"name": "Reactor M", "family": "reactor"},
+    "reactor_l": {"name": "Reactor L", "family": "reactor"}
+  },
+  "drops": {
+    "fighter": {"chance": 0.30, "weights": [50, 40, 9, 1, 0], "extra": 0},
+    "corvette": {"chance": 0.45, "weights": [50, 38, 10, 2, 0], "extra": 0},
+    "frigate": {"chance": 0.65, "weights": [35, 42, 17, 5, 1], "extra": 0},
+    "cruiser": {"chance": 0.90, "weights": [20, 40, 26, 11, 3], "extra": 0},
+    "capital": {"chance": 1.0, "weights": [0, 30, 40, 22, 8], "extra": 1},
+    "nest_boss": {"chance": 1.0, "weights": [0, 30, 40, 22, 8], "extra": 1}
+  },
+  "drop_ladder": ["fighter", "corvette", "frigate", "cruiser", "capital"],
+  "drop_shift_rings": [3, 5],
+  "source_rings": [
+    {"shop": 0, "drop": 0, "wreck": 0, "craft": 0},
+    {"shop": 0, "drop": 0, "wreck": 0, "craft": 0},
+    {"shop": 0, "drop": 0, "wreck": 0, "craft": 0},
+    {"drop": 3, "wreck": 3, "craft": 0},
+    {"drop": 5, "craft": 0}
+  ],
+  "where": [
+    {"bases": ["laser_s", "cannon_s", "missile_s", "pd_s", "thruster_m"], "factions": [], "rings": [0, 6]},
+    {"bases": ["laser_m"], "factions": ["shipwrights"], "rings": [0, 6]},
+    {"bases": ["flak_m"], "factions": ["cranefolk"], "rings": [0, 6]},
+    {"bases": ["missile_m"], "factions": ["salvagers"], "rings": [0, 6]},
+    {"bases": ["cannon_m"], "factions": ["pirates"], "rings": [0, 6]},
+    {"bases": ["shield_m"], "factions": ["lumen"], "rings": [0, 6]},
+    {"bases": ["laser_l", "rail_l", "torpedo_l", "shield_l"], "factions": ["shipwrights"], "rings": [4, 6]},
+    {"bases": ["thruster_l"], "factions": ["shipwrights"], "rings": [3, 6]},
+    {"bases": ["cargo_m", "cargo_l", "mining_laser"], "factions": ["cranefolk", "salvagers"], "rings": [1, 4]}
+  ]
+}

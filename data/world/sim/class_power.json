@@ -1,0 +1,72 @@
+{
+	"classes": {
+		"capital": {
+			"cost": 1498.0,
+			"dps": 407.6,
+			"hp": 12044.0
+		},
+		"corvette": {
+			"cost": 96.0,
+			"dps": 148.6,
+			"hp": 2637.0
+		},
+		"cruiser": {
+			"cost": 726.0,
+			"dps": 211.3,
+			"hp": 9461.0
+		},
+		"fighter": {
+			"cost": 62.0,
+			"dps": 84.0,
+			"hp": 2056.0
+		},
+		"freighter": {
+			"cost": 167.0,
+			"dps": 0.0,
+			"hp": 8340.0
+		},
+		"frigate": {
+			"cost": 208.0,
+			"dps": 156.3,
+			"hp": 12322.0
+		},
+		"miner": {
+			"cost": 123.0,
+			"dps": 140.0,
+			"hp": 4695.0
+		},
+		"tug": {
+			"cost": 63.0,
+			"dps": 0.0,
+			"hp": 1601.0
+		}
+	},
+	"faction_mult": {
+		"cranefolk": {
+			"dps": 0.99,
+			"hp": 0.6
+		},
+		"lumen": {
+			"dps": 1.0,
+			"hp": 0.68
+		},
+		"pirates": {
+			"dps": 1.0,
+			"hp": 1.84
+		},
+		"salvagers": {
+			"dps": 1.0,
+			"hp": 1.29
+		},
+		"shipwrights": {
+			"dps": 1.03,
+			"hp": 0.85
+		}
+	},
+	"raider": {
+		"cost": 100.0,
+		"dps": 40.0,
+		"hp": 1600.0
+	},
+	"source": "tools/measure_class_power.gd (night balance N7: re-measured after the combat rebalance, 3 runs, reference 4 turrets), adopted; costs kept from the closed formula; fighter dps x0.6 (fit_battle factor of F7); raider dps kept at 40 (NOT scaled with pirate_dmg_scale 0.2 -> 0.35, which would give 70; open, the raid-win windows were not re-benched with it); cruiser dps x1.4 so that class power rises with the class (a cruiser's toughness 0.69 is below the frigate's 2.8 after N7, the reference-station hp measure sees that)"
+}

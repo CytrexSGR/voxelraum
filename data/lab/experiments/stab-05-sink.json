@@ -1,0 +1,365 @@
+{
+ "schema": 1,
+ "id": "stab-05-sink",
+ "title": "Consumer-side sink (econ_sink_tau_h 0.25/0.5/1.0) under player floods of ore and steel, seeds 1-8",
+ "scenario": "pre_lab",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "winner_calm",
+  "overrides": {
+   "tuning": {
+    "econ_supplier_mode": 1,
+    "econ_slots_min": 2,
+    "econ_supplies_hubs": true,
+    "econ_regional_works": true,
+    "econ_demand_mult": 1.0,
+    "econ_load": 150.0,
+    "econ_route_hops": 8,
+    "econ_stride": 48
+   }
+  }
+ },
+ "treatments": [
+  {
+   "name": "player_floods_ore",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "player_floods_steel",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "flood_probe_ore",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   },
+   "scenario": "flood_probe_ore"
+  },
+  {
+   "name": "flood_probe_steel",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   },
+   "scenario": "flood_probe_steel"
+  },
+  {
+   "name": "player_floods_ore_t025",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "player_floods_steel_t025",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "flood_probe_ore_t025",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25
+    }
+   },
+   "scenario": "flood_probe_ore"
+  },
+  {
+   "name": "flood_probe_steel_t025",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25
+    }
+   },
+   "scenario": "flood_probe_steel"
+  },
+  {
+   "name": "winner_calm_t025",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.25
+    }
+   }
+  },
+  {
+   "name": "player_floods_ore_t05",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.5
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "player_floods_steel_t05",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.5
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "flood_probe_ore_t05",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.5
+    }
+   },
+   "scenario": "flood_probe_ore"
+  },
+  {
+   "name": "flood_probe_steel_t05",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.5
+    }
+   },
+   "scenario": "flood_probe_steel"
+  },
+  {
+   "name": "winner_calm_t05",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 0.5
+    }
+   }
+  },
+  {
+   "name": "player_floods_ore_t1",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 1.0
+    }
+   },
+   "scenario": "player_floods_ore"
+  },
+  {
+   "name": "player_floods_steel_t1",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 1.0
+    }
+   },
+   "scenario": "player_floods_steel"
+  },
+  {
+   "name": "flood_probe_ore_t1",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 1.0
+    }
+   },
+   "scenario": "flood_probe_ore"
+  },
+  {
+   "name": "flood_probe_steel_t1",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 1.0
+    }
+   },
+   "scenario": "flood_probe_steel"
+  },
+  {
+   "name": "winner_calm_t1",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48,
+     "econ_sink_tau_h": 1.0
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "item.eisenerz.stock_ratio",
+  "item.stahl.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 8
+ }
+}

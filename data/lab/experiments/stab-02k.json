@@ -1,0 +1,82 @@
+{
+ "schema": 1,
+ "id": "stab-02k",
+ "title": "Best set without the demand doubling (test_econ_data pins f <= 3 per item)",
+ "scenario": "pre_lab",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "hours": 168,
+ "sample_s": 600,
+ "control": {
+  "name": "control",
+  "overrides": {}
+ },
+ "treatments": [
+  {
+   "name": "w_d1",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "w_d1_h10",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 10,
+     "econ_stride": 48
+    }
+   }
+  },
+  {
+   "name": "w_d1_s36",
+   "overrides": {
+    "tuning": {
+     "econ_supplier_mode": 1,
+     "econ_slots_min": 2,
+     "econ_supplies_hubs": true,
+     "econ_regional_works": true,
+     "econ_demand_mult": 1.0,
+     "econ_load": 150.0,
+     "econ_route_hops": 8,
+     "econ_stride": 36
+    }
+   }
+  }
+ ],
+ "metrics": [
+  "short_share",
+  "pi_median",
+  "crew_lt1_sites",
+  "item.vorraete.stock_ratio",
+  "item.legierung.stock_ratio",
+  "lost_units_h",
+  "spread_best"
+ ],
+ "verdict": {
+  "days": 7,
+  "min_stable_seeds": 8
+ }
+}

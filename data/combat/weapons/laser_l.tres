@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/combat/weapon_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "laser_l"
+block_name = "LASER_L"
+display_name = "Heavy laser turret"
+family = "laser"
+size = "L"
+control = "auto"
+group = 1
+dtype = 0
+amount = 300.0
+tuning_key = ""
+rate = 0.0
+salvo = 1
+salvo_gap_s = 0.12
+reload_s = 0.0
+range_m = 700.0
+speed = 0.0
+radius = 2.0
+beam_radius = 2.2
+pierce = 0.0
+impulse = 0.0
+spread_deg = 0.0
+prox_m = 0.0
+vs_ships = 1.0
+missile_hp = 0.0
+missile_accel = 0.0
+missile_turn_deg = 0.0
+lifetime_s = 0.0
+lock_s = 0.0
+targets = PackedStringArray("ships")
+turn_deg = 300.0
+align_deg = 20.0
+mount_key = "laser_l"
+visual = "beam"
+unlock_level = 5

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ShipClassDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/galaxy/ship_class_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "capital"
+display_name = "Capital"
+military = true
+length_min_m = 150.0
+length_max_m = 220.0
+voxel_size = 2.0
+npc_cells_max = 30000
+player_level = 5
+player_budget = 60000
+turrets = 14
+lasers = 0
+mining_lasers = 0
+thruster_units_min = 90
+cargo_units = 90
+hp_s = 14
+hp_m = 14
+hp_l = 5
+shield_max = 4
+laser_cap = 24
+jump_drive = true
+sim_roles = PackedStringArray("guard")
+factions = PackedStringArray("shipwrights")
+hull_grammar = "slab"
