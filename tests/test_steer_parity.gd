@@ -5,7 +5,8 @@ extends SceneTree
 ## before the extraction (tests/fixtures/steer_parity.json, var_to_bytes as hex).
 ## Run:    tools/slot_godot.sh --headless --fixed-fps 60 --path . -s tests/test_steer_parity.gd
 ## Record: tools/slot_godot.sh --headless --fixed-fps 60 --path . -s tests/test_steer_parity.gd -- --record
-## (record only on code that still has the original math; the fixture is committed.)
+## (record only after a wanted change of the math; the fixture is committed. Recorded again on 2027-01-01 for
+## `Steer._drift`: 38 of the 100 field cases, the thrust of `_fly` only.)
 
 const FIXTURE := "res://tests/fixtures/steer_parity.json"
 const N_FREE := 200

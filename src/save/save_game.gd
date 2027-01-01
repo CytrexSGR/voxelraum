@@ -292,6 +292,7 @@ func _ship_snapshot(s: Ship) -> Dictionary:
 	if s.design != null:
 		d["design"] = GridCodec.encode(s.design)
 	d["system_version"] = SystemDef.VERSION
+	d.merge(HullSkin.record(s))
 	return d
 
 
@@ -709,9 +710,11 @@ static func restore_snapshot(snap: Dictionary) -> Dictionary:
 	var ver := _i(snap.get("system_version"), -1)
 	var bp := {"grid": g, "voxel_size": _f(snap.get("voxel_size"), 1.0),
 			"cockpit": GridCodec.vec_from(snap.get("cockpit"))}
+	var skin := HullSkin.named_in(snap)
+	bp.merge(skin)
 	# The blueprint keys are repeated at the top level: a caller that takes the result as a blueprint (`Ship.setup_ship`
 	# reads "grid", "voxel_size", "cockpit") works; the rest is applied by `apply_ship` or `_apply_boot`.
-	return {"bp": bp, "grid": g, "voxel_size": bp["voxel_size"], "cockpit": bp["cockpit"],
+	var out := {"bp": bp, "grid": g, "voxel_size": bp["voxel_size"], "cockpit": bp["cockpit"],
 			"origin_offset": GridCodec.vec_from(snap.get("origin_offset")),
 			"xform": GridCodec.xform_from(snap.get("xform")),
 			"cargo": _int_keys(snap.get("cargo", {}) as Dictionary),
@@ -719,6 +722,8 @@ static func restore_snapshot(snap: Dictionary) -> Dictionary:
 			"mode": _i(snap.get("mode"), Ship.Mode.MINING),
 			"team": _i(snap.get("team"), 0),
 			"design": design, "use_arrival": ver != SystemDef.VERSION}
+	out.merge(skin)
+	return out
 
 
 ## Builds `s` (a fresh `Ship` already in the tree) from `restore_ship`. With "use_arrival" the caller places it at

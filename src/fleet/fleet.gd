@@ -57,11 +57,15 @@ static func blueprint(class_id: String, faction_id: String, seed_value: int) -> 
 	var entries := FleetLibrary.preferred(class_id, faction_id)
 	var hull: VoxelGrid = null
 	var source := "procedural"
+	var skin: SkinSource = null
+	var toughness := 1.0
 	for k in entries.size():
 		var e := entries[(absi(seed_value) + k) % entries.size()]
 		hull = FleetLibrary.load_grid(e)
 		if hull != null:
 			source = "library:%s" % [e.get("file", "")]
+			skin = FleetLibrary.skin_of(e)
+			toughness = e.get("toughness", 1.0) as float
 			break
 	if hull == null:
 		hull = ShipGen.make(cls, faction_id, seed_value)
@@ -72,6 +76,8 @@ static func blueprint(class_id: String, faction_id: String, seed_value: int) -> 
 	fitted["grid"] = armed["grid"]
 	fitted["loadout_report"] = armed["report"]
 	fitted["source"] = source
+	fitted["skin"] = skin
+	fitted["toughness"] = toughness
 	return fitted
 
 
@@ -118,7 +124,8 @@ static func spawn(parent: Node, bp: Dictionary, team: int, faction_id: String, x
 	# Combat 2 fixes: per-class firepower and hull robustness (data/combat/loadouts.json) on top of the NPC scales.
 	var firepower := Loadouts.class_num(s.class_id, "firepower")
 	s.dmg_scale = Tuning.g().npc_gun_scale * firepower
-	s.toughness = maxf(Loadouts.class_num(s.class_id, "toughness"), 0.05)
+	# A library hull's own factor evens out its shape (tools/hulls/value_fleet.gd), so the class fights as before.
+	s.toughness = maxf(Loadouts.class_num(s.class_id, "toughness") * (bp.get("toughness", 1.0) as float), 0.05)
 	s.shield_scale = maxf(Loadouts.class_num(s.class_id, "shield"), 0.05)
 	s.reset_physics_interpolation()
 	MountSystem.attach(s)

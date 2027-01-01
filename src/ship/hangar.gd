@@ -171,9 +171,11 @@ static func blueprint(entry: Dictionary) -> Dictionary:
 	if r.is_empty():
 		return {}
 	var design := r["design"] as VoxelGrid
-	return {"grid": r["grid"], "design": design if design != null else (r["grid"] as VoxelGrid).copy(), "voxel_size": r["voxel_size"],
+	var out := {"grid": r["grid"], "design": design if design != null else (r["grid"] as VoxelGrid).copy(), "voxel_size": r["voxel_size"],
 		"cockpit": r["cockpit"], "cargo": r["cargo"], "goods": r["goods"], "mode": r["mode"],
 		"kit": entry.get("style", FactionKits.PLAYER) as int, "own_design": true}
+	out.merge(HullSkin.named_in(r))
+	return out
 
 
 # --- boarding ------------------------------------------------------------------------------------
@@ -509,8 +511,10 @@ static func tick(state: GameState) -> Array[Dictionary]:
 # --- loss ----------------------------------------------------------------------------------------
 
 ## The ship he flies is gone (`Escape`): it goes on the list as lost, with its design (whole, hold empty), its debt and the
-## fee of its rebuild. Returns the entry; the caller puts him into another ship (`take` or `starter`).
-static func lose(state: GameState, design: VoxelGrid, voxel_size: float, cockpit: Vector3, mode: int, fee: int) -> Dictionary:
+## fee of its rebuild. Returns the entry; the caller puts him into another ship (`take` or `starter`). `skin` is its
+## `HullSkin.record`.
+static func lose(state: GameState, design: VoxelGrid, voxel_size: float, cockpit: Vector3, mode: int, fee: int,
+		skin := {}) -> Dictionary:
 	var whole := design.copy()
 	for i in whole.cells.size():
 		if whole.cells[i] != 0:
@@ -518,6 +522,7 @@ static func lose(state: GameState, design: VoxelGrid, voxel_size: float, cockpit
 	var encoded := GridCodec.encode(whole)
 	var snap := {"grid": encoded, "design": encoded, "voxel_size": voxel_size, "cockpit": GridCodec.vec_out(cockpit),
 		"cargo": {}, "goods": {}, "mode": mode, "team": 0, "system_version": SystemDef.VERSION}
+	snap.merge(skin)
 	var e := _add(state, snap, state.flown.get("name", "") as String, state.current_system, "",
 			state.styles.get("ship", FactionKits.PLAYER) as int, state.flown.get("debt", {}) as Dictionary,
 			state.flown.get("id", 0) as int)

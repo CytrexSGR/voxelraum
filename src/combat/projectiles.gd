@@ -154,6 +154,13 @@ func clear() -> void:
 	_n = 0
 
 
+## As new: no shots, and shooters are numbered from 1 again (the spread dice hang on that number, see `shot_seed`).
+func restart() -> void:
+	clear()
+	ids = BodyIds.new()
+	_shot_count.clear()
+
+
 ## Advances every shot by `delta` and resolves hits.
 func step(delta: float) -> void:
 	if _n == 0:

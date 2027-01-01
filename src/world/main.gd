@@ -353,6 +353,7 @@ func _reset_statics() -> void:
 	VoxelBody.debris_parent = null
 	Teams.reset()
 	HullBuild.clear()
+	HullSkin.clear()
 
 
 # --- environment -----------------------------------------------------------
@@ -674,6 +675,10 @@ func _build_world_nodes() -> void:
 		chronicle.name = "Chronicle"
 		chronicle.main = self
 		add_child(chronicle)
+		var radio := LoreRadio.new()
+		radio.name = "LoreRadio"
+		radio.main = self
+		add_child(radio)
 	hud.station_panel = station_panel
 	hud.mission_log = mission_log
 	hud.map_warnings = Hud.MapWarnings.new()
@@ -813,6 +818,7 @@ func clear_transients() -> void:
 	_debris_list.clear()
 	_prune_beam_pools()
 	HullBuild.clear()
+	HullSkin.clear()
 
 
 ## Sun, sky, fog and ambient of the home system.

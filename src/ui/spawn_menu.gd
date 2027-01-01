@@ -381,8 +381,10 @@ func _my_design() -> void:
 	for i in g.cells.size():
 		if g.cells[i] != 0:
 			g.hp[i] = Blocks.HP[g.cells[i]]
-	_fly_ship({"grid": g, "voxel_size": _picked["voxel"], "own_design": true,
-			"cockpit": (p.cockpit_local - p.origin_offset) / p.voxel_size}, p.faction)
+	var bp := {"grid": g, "voxel_size": _picked["voxel"], "own_design": true,
+			"cockpit": (p.cockpit_local - p.origin_offset) / p.voxel_size}
+	bp.merge(HullSkin.record(p))
+	_fly_ship(bp, p.faction)
 
 
 ## A class hull of the picked faction as his own ship, in his paint kit and at its own block size.

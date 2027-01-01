@@ -36,6 +36,9 @@ func fresh(seed_n: int) -> void:
 		await tree.physics_frame
 		Rand.seed_all(seed_n)
 		combat = stage.combat
+		# The pools outlive a fight: its last shots are still in the air and its ships keep their numbers.
+		combat.clear_shots()
+		combat.projectiles.restart()
 		# The holder's Combat is built right after the seed, so its projectile pool takes the first draw; the stage's Combat
 		# exists already, give its pool that same draw (the spread dice would differ otherwise and so would a bench ttk).
 		combat.projectiles.rng = Rand.make()

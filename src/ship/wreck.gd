@@ -35,6 +35,8 @@ static func from_ship(s: Ship, life_s: float, host: Node) -> Wreck:
 	var g := s.grid.copy()
 	# Built before the body enters the tree (Jolt rebuilds the compound shape per box in a live space: Fleet.spawn).
 	w.setup(g, s.voxel_size, false, true, s)
+	if s.skin != null:
+		HullSkin.attach(w, s.skin.source, s.skin.offset)
 	host.add_child(w)
 	w.global_transform = s.global_transform
 	w.linear_velocity = s.linear_velocity
@@ -114,10 +116,12 @@ func save_dict() -> Dictionary:
 	var cg := {}
 	for k: Variant in cargo:
 		cg[str(k)] = cargo[k]
-	return {"grid": GridCodec.encode(grid), "origin_offset": GridCodec.vec_out(origin_offset), "voxel_size": voxel_size,
+	var d := {"grid": GridCodec.encode(grid), "origin_offset": GridCodec.vec_out(origin_offset), "voxel_size": voxel_size,
 		"xform": GridCodec.xform_to_array(xf), "lv": GridCodec.vec_out(linear_velocity),
 		"av": GridCodec.vec_out(angular_velocity), "life_left": life_left, "cargo": cg, "goods": goods.duplicate(),
 		"kit": faction, "player": player_wreck}
+	d.merge(HullSkin.record(self))
+	return d
 
 
 ## A wreck from `save_dict` under `host`, null when the grid is damaged.
@@ -137,6 +141,7 @@ static func from_dict(d: Dictionary, host: Node) -> Wreck:
 	w.cargo = SaveGame._int_keys(d.get("cargo", {}) as Dictionary)
 	w.goods = (d.get("goods", {}) as Dictionary).duplicate()
 	w.setup(g, w.voxel_size, false)
+	HullSkin.attach_from(w, d)
 	host.add_child(w)
 	w.global_transform = GridCodec.xform_from(d.get("xform"))
 	w.linear_velocity = GridCodec.vec_from(d.get("lv"))

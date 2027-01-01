@@ -6,7 +6,15 @@ Made by [Infinimind Creations](https://infinimind-creations.com/voxelraum/) and 
 
 ![Scenes from the game: a ship leaves its station, blocks are added to a ring, a battleship fires, an old place called The Choir](img/teaser.webp)
 
-[Watch the trailer](https://infinimind-creations.com/voxelraum/#trailer) (69 seconds, with sound)
+[Watch the trailer](https://infinimind-creations.com/voxelraum/#trailer) (69 seconds, recorded in the game) or [the film "The Siege of the Crown"](https://infinimind-creations.com/voxelraum/#film) (two minutes, staged with the game's blocks and engine).
+
+## New in 0.10.0
+
+- **New ships.** Corvettes of the Shipwrights, Cranefolk and Salvagers and fighters of the Lumen, the pirates and the Salvagers have new hulls, each in three variants.
+- **A story.** The gate back to the old home is closed, and everybody tells you a different reason. You find it in pieces: on the radio, in derelicts and black boxes, at the docks and in the old places. Your log collects what you know on the page "Story".
+- **Better pilots.** Ships steer clear of what they slide towards after a sharp turn.
+
+![Six new hulls: three corvettes and three fighters](img/new-ships.jpg)
 
 ## The big picture
 
@@ -89,6 +97,10 @@ Systems hide supply caches, derelicts, distress calls, rich rocks and black boxe
 
 ![The Long Ark, a broken ship of great size](img/long-ark.jpg)
 
+### The story
+
+The First Gate once led back to the old home. Now it is closed. Shipwrights, Cranefolk, Salvagers, Lumen and pirates each hold a piece of why, and none of them tells all of it. Listen to the radio, read what is left in wrecks and at the old places, and put it together in your log. You can ignore all of it and just build.
+
 ### The galaxy
 
 Every new game grows its galaxy from a seed. Factions hold ground, fight and make peace.
@@ -111,6 +123,7 @@ Keyboard and mouse. Keys can be changed in the options; `F1` lists all of them.
 | `Y` | what pays near you |
 | `N` | fly to the target |
 | `M`, `J` | system map, galaxy map |
+| `O`, `L` | missions, and the log's pages: goals, chronicle, story |
 | `F5`, `F9` | quick save, quick load |
 
 ## What it cannot do yet

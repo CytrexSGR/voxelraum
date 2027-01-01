@@ -1,5 +1,239 @@
 [
  {
+  "file": "corvette_cranefolk_0.vxh",
+  "skin": "corvette_cranefolk_0.skin",
+  "name": "corvette_cranefolk_0",
+  "class": "corvette",
+  "toughness": 0.945,
+  "factions": [
+   "cranefolk"
+  ],
+  "length_m": 21.0,
+  "cells": 2603,
+  "mirrored": true
+ },
+ {
+  "file": "corvette_cranefolk_1.vxh",
+  "skin": "corvette_cranefolk_1.skin",
+  "name": "corvette_cranefolk_1",
+  "class": "corvette",
+  "toughness": 0.945,
+  "factions": [
+   "cranefolk"
+  ],
+  "length_m": 21.0,
+  "cells": 2603,
+  "mirrored": true
+ },
+ {
+  "file": "corvette_cranefolk_2.vxh",
+  "skin": "corvette_cranefolk_2.skin",
+  "name": "corvette_cranefolk_2",
+  "class": "corvette",
+  "toughness": 0.945,
+  "factions": [
+   "cranefolk"
+  ],
+  "length_m": 21.0,
+  "cells": 2603,
+  "mirrored": true
+ },
+ {
+  "file": "corvette_salvagers_0.vxh",
+  "skin": "corvette_salvagers_0.skin",
+  "name": "corvette_salvagers_0",
+  "class": "corvette",
+  "toughness": 1.0,
+  "factions": [
+   "salvagers"
+  ],
+  "length_m": 23.0,
+  "cells": 3013,
+  "mirrored": true
+ },
+ {
+  "file": "corvette_salvagers_1.vxh",
+  "skin": "corvette_salvagers_1.skin",
+  "name": "corvette_salvagers_1",
+  "class": "corvette",
+  "toughness": 1.0,
+  "factions": [
+   "salvagers"
+  ],
+  "length_m": 23.0,
+  "cells": 3013,
+  "mirrored": true
+ },
+ {
+  "file": "corvette_salvagers_2.vxh",
+  "skin": "corvette_salvagers_2.skin",
+  "name": "corvette_salvagers_2",
+  "class": "corvette",
+  "toughness": 1.0,
+  "factions": [
+   "salvagers"
+  ],
+  "length_m": 23.0,
+  "cells": 3013,
+  "mirrored": true
+ },
+ {
+  "file": "corvette_shipwrights_0.vxh",
+  "skin": "corvette_shipwrights_0.skin",
+  "name": "corvette_shipwrights_0",
+  "class": "corvette",
+  "toughness": 0.59,
+  "factions": [
+   "shipwrights"
+  ],
+  "length_m": 21.5,
+  "cells": 3208,
+  "mirrored": true
+ },
+ {
+  "file": "corvette_shipwrights_1.vxh",
+  "skin": "corvette_shipwrights_1.skin",
+  "name": "corvette_shipwrights_1",
+  "class": "corvette",
+  "toughness": 0.59,
+  "factions": [
+   "shipwrights"
+  ],
+  "length_m": 21.5,
+  "cells": 3206,
+  "mirrored": true
+ },
+ {
+  "file": "corvette_shipwrights_2.vxh",
+  "skin": "corvette_shipwrights_2.skin",
+  "name": "corvette_shipwrights_2",
+  "class": "corvette",
+  "toughness": 0.59,
+  "factions": [
+   "shipwrights"
+  ],
+  "length_m": 21.5,
+  "cells": 3220,
+  "mirrored": true
+ },
+ {
+  "file": "fighter_lumen_0.vxh",
+  "skin": "fighter_lumen_0.skin",
+  "name": "fighter_lumen_0",
+  "class": "fighter",
+  "toughness": 0.394,
+  "factions": [
+   "lumen"
+  ],
+  "length_m": 11.5,
+  "cells": 601,
+  "mirrored": true
+ },
+ {
+  "file": "fighter_lumen_1.vxh",
+  "skin": "fighter_lumen_1.skin",
+  "name": "fighter_lumen_1",
+  "class": "fighter",
+  "toughness": 0.394,
+  "factions": [
+   "lumen"
+  ],
+  "length_m": 11.5,
+  "cells": 601,
+  "mirrored": true
+ },
+ {
+  "file": "fighter_lumen_2.vxh",
+  "skin": "fighter_lumen_2.skin",
+  "name": "fighter_lumen_2",
+  "class": "fighter",
+  "toughness": 0.394,
+  "factions": [
+   "lumen"
+  ],
+  "length_m": 11.5,
+  "cells": 601,
+  "mirrored": true
+ },
+ {
+  "file": "fighter_pirates_0.vxh",
+  "skin": "fighter_pirates_0.skin",
+  "name": "fighter_pirates_0",
+  "class": "fighter",
+  "toughness": 0.975,
+  "factions": [
+   "pirates"
+  ],
+  "length_m": 12.5,
+  "cells": 911,
+  "mirrored": true
+ },
+ {
+  "file": "fighter_pirates_1.vxh",
+  "skin": "fighter_pirates_1.skin",
+  "name": "fighter_pirates_1",
+  "class": "fighter",
+  "toughness": 0.975,
+  "factions": [
+   "pirates"
+  ],
+  "length_m": 12.5,
+  "cells": 911,
+  "mirrored": true
+ },
+ {
+  "file": "fighter_pirates_2.vxh",
+  "skin": "fighter_pirates_2.skin",
+  "name": "fighter_pirates_2",
+  "class": "fighter",
+  "toughness": 0.975,
+  "factions": [
+   "pirates"
+  ],
+  "length_m": 12.5,
+  "cells": 911,
+  "mirrored": true
+ },
+ {
+  "file": "fighter_salvagers_0.vxh",
+  "skin": "fighter_salvagers_0.skin",
+  "name": "fighter_salvagers_0",
+  "class": "fighter",
+  "toughness": 0.775,
+  "factions": [
+   "salvagers"
+  ],
+  "length_m": 13.5,
+  "cells": 866,
+  "mirrored": true
+ },
+ {
+  "file": "fighter_salvagers_1.vxh",
+  "skin": "fighter_salvagers_1.skin",
+  "name": "fighter_salvagers_1",
+  "class": "fighter",
+  "toughness": 0.775,
+  "factions": [
+   "salvagers"
+  ],
+  "length_m": 13.5,
+  "cells": 866,
+  "mirrored": true
+ },
+ {
+  "file": "fighter_salvagers_2.vxh",
+  "skin": "fighter_salvagers_2.skin",
+  "name": "fighter_salvagers_2",
+  "class": "fighter",
+  "toughness": 0.775,
+  "factions": [
+   "salvagers"
+  ],
+  "length_m": 13.5,
+  "cells": 866,
+  "mirrored": true
+ },
+ {
   "file": "pirates_cruiser.json",
   "name": "pirates_cruiser",
   "class": "cruiser",

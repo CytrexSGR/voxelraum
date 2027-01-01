@@ -187,6 +187,7 @@ func setup_ship(bp: Dictionary, team_id: int) -> void:
 		add_child(weapons)
 	weapons.rescan()
 	set_physics_process(true)
+	HullSkin.attach_from(self, bp)   # a library hull keeps its skin, whoever flies it
 
 
 ## Takes the last edit into the design, then recomputes lasers, thrusters, cargo cap, mass and the hull baselines:
@@ -1198,6 +1199,8 @@ func _process(_delta: float) -> void:
 		mounts.set_engine(glow)
 	for mi in chunk_meshes():
 		mi.set_instance_shader_parameter("engine", glow)
+	if skin != null:
+		skin.set_engine(glow)
 
 
 func _notification(what: int) -> void:

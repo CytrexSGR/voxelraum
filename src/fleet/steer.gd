@@ -18,6 +18,11 @@ const NEAR_M := 15.0
 ## After HOPELESS_TRIES ways out without getting HOPELESS_M away, the order is given up (`SteerState.lost`).
 const HOPELESS_M := 40.0
 const HOPELESS_TRIES := 6
+## After a sharp turn the ship still slides the old way, where the obstacle ray along its nose does not look: from DRIFT_V
+## (m/s across the nose) on, the hull is swept along its velocity for DRIFT_S seconds.
+const DRIFT_V := 5.0
+const DRIFT_S := 4.0
+const DRIFT_MARGIN := 2.0
 
 
 ## Deceleration the ship can really produce (m/s^2): brake force of its thrusters over its mass. A freighter
@@ -67,8 +72,53 @@ static func fly(ship: Ship, st: SteerState, target: Vector3, speed_limit: float,
 	ship.cmd_thrust = Vector3(0.0, 0.0, thrust)
 	ship.cmd_brake = sp > want * 1.3
 	ship.cmd_boost = false
+	# A ship on its brakes stays on them: they are stronger than the side thrusters and take the slide out as well.
+	if not ship.cmd_brake:
+		var push := _drift(ship, pos, b, ignore)
+		if push != Vector3.ZERO:
+			ship.cmd_thrust = push
 	if st.unwedge:
 		_unwedge(ship, st, dist)
+
+
+## Thrust (ship axes, as `cmd_thrust`) away from what the ship slides into, zero when the way is clear. Other ships do not
+## count (they move), nor do the bodies in `ignore`.
+static func _drift(ship: Ship, pos: Vector3, b: Basis, ignore: Array) -> Vector3:
+	var v := ship.linear_velocity
+	var ahead := -b.z
+	if ship.grid == null or not ship.is_inside_tree() or (v - ahead * v.dot(ahead)).length() < DRIFT_V:
+		return Vector3.ZERO
+	var ball := SphereShape3D.new()
+	ball.radius = float(maxi(ship.grid.sx, maxi(ship.grid.sy, ship.grid.sz))) * ship.voxel_size * 0.5 + DRIFT_MARGIN
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = ball
+	q.transform = Transform3D(Basis.IDENTITY, pos)
+	q.motion = v * DRIFT_S
+	q.collision_mask = 1
+	var out: Array[RID] = [ship.get_rid()]
+	for o: Variant in ignore:
+		if is_instance_valid(o) and o is CollisionObject3D:
+			out.append((o as CollisionObject3D).get_rid())
+	q.exclude = out
+	var space := ship.get_world_3d().direct_space_state
+	var way := space.cast_motion(q)
+	if way.size() < 2 or way[1] >= 1.0:
+		return Vector3.ZERO
+	q.transform.origin = pos + q.motion * way[1]
+	q.motion = Vector3.ZERO
+	var hit := space.get_rest_info(q)
+	if hit.is_empty() or instance_from_id(hit["collider_id"] as int) is Ship:
+		return Vector3.ZERO
+	# Sideways off the line of flight, away from the contact; dead centre there is no side, then up.
+	var dir := v.normalized()
+	var off := q.transform.origin - (hit["point"] as Vector3)
+	off -= dir * off.dot(dir)
+	if off.length() < 0.5:
+		off = b.y - dir * b.y.dot(dir)
+	if off.length() < 0.1:
+		off = b.x
+	off = b.inverse() * off.normalized()
+	return Vector3(off.x, off.y, -off.z)
 
 
 ## The obstacle ray starts at the ship's origin, so a wing can hang on something the ray passes by, at full thrust, for

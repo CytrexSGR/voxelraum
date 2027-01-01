@@ -4,7 +4,7 @@ class_name Signals
 ## nothing is drawn from the simulation; `GameState.finds` keeps only what the player did and knows, optional in a save:
 ## {"done": {signal id: t}, "part": {signal id: what is left}, "pieces": {relic: 0..3}, "relics": {relic: t found},
 ## "read": {relic: one bit per spot read}, "rumours": {system: signal id}, "sold": {station id: epoch},
-## "open": {relic: goods of its crates still out there}}. Keys are strings, numbers may
+## "open": {relic: goods of its crates still out there}, "lore": {line id: t} (`Lore`)}. Keys are strings, numbers may
 ## come back as floats. What stands there in space is `SignalSites`'; in a match it asks for nothing.
 
 const KINDS := ["cache", "derelict", "distress", "rock", "box"]
@@ -457,7 +457,7 @@ static func loaded(v: Variant) -> Dictionary:
 	var out := {}
 	if not v is Dictionary:
 		return out
-	for key: String in ["done", "part", "pieces", "relics", "read", "rumours", "sold", "open", "heart"]:
+	for key: String in ["done", "part", "pieces", "relics", "read", "rumours", "sold", "open", "heart", "lore"]:
 		var rows: Variant = (v as Dictionary).get(key)
 		if not rows is Dictionary:
 			continue
@@ -489,6 +489,9 @@ static func loaded(v: Variant) -> Dictionary:
 				"sold":
 					if number:
 						kept[name] = roundi(x as float)
+				"lore":
+					if number and Lore.texts().has(name):
+						kept[name] = float(x as float)
 				"open":
 					if x is Array and relic and (x as Array).all(func(g: Variant) -> bool: return g is Dictionary):
 						kept[name] = (x as Array).duplicate(true)

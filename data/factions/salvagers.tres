@@ -19,3 +19,4 @@ albedo_gain = 1.0
 tint = Color(1.35, 0.9, 0.62, 1)
 mesh_set = ""
 palette_tolerance = 0.17
+skin_weather = 1.0

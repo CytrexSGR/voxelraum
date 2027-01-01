@@ -16,3 +16,4 @@ roughness = 0.85
 albedo_gain = 3.5
 mesh_set = "pirate"
 palette_tolerance = 0.18
+skin_weather = 0.7

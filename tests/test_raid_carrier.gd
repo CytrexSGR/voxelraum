@@ -6,11 +6,13 @@ extends SceneTree
 
 ## `Fleet.blueprint(class, faction, 1)` grids before track E (cells hash, rot hash): the fitter must not change for ships without a hangar.
 ## Corvette, cruiser and capital include the one cargo module every armed hull keeps (`Loadouts.arm`).
+## The shipwrights corvette and the pirates fighter are library hulls from data/world/fleet/*.vxh (rebuilt 2027-01-01).
+## The pirates corvette changed with the turret rule: its one pair now always sits on the deck (seed 1 had it underneath).
 const GOLDEN := {
-	"shipwrights fighter": [3692099837, 2857523750], "shipwrights corvette": [512956575, 673487367],
+	"shipwrights fighter": [3692099837, 2857523750], "shipwrights corvette": [3152585099, 3170153735],
 	"shipwrights frigate": [508090626, 113768244], "shipwrights cruiser": [2808646819, 7768357],
-	"shipwrights capital": [2153166747, 4062132299], "pirates fighter": [913249942, 233263686],
-	"pirates corvette": [3046917372, 3929295123], "pirates frigate": [3709509160, 416720052],
+	"shipwrights capital": [2153166747, 4062132299], "pirates fighter": [3673440854, 3273776102],
+	"pirates corvette": [1900961660, 2196918023], "pirates frigate": [3709509160, 416720052],
 	"pirates cruiser": [2938484835, 926556965], "pirates capital": [2388121528, 2157399755],
 }
 const GOLDEN_PLAYER := [292757572, 4069418565]

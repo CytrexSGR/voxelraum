@@ -37,7 +37,7 @@ func _test_presets() -> void:
 		var excluded := str(cfg.get_value(section, "exclude_filter", ""))
 		for dir: String in ["tests", "docs", "agents", "tools", "addons", "gdharness", "native"]:
 			_check("%s leaves out %s" % [section, dir], (dir + "/*") in excluded, excluded)
-		for pattern: String in ["*.json", "*.vxbp", "*.bin"]:
+		for pattern: String in ["*.json", "*.vxbp", "*.bin", "data/world/fleet/*.vxh", "data/world/fleet/*.skin"]:
 			_check("%s packs %s" % [section, pattern], pattern in str(cfg.get_value(section, "include_filter", "")))
 		for key in cfg.get_section_keys(section + ".options"):
 			var secret := key.contains("password") or key.contains("encryption") or key.contains("identity")

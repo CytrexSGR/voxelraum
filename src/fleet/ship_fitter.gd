@@ -456,8 +456,8 @@ static func _half_width(g: VoxelGrid) -> float:
 
 
 ## TURRET (3x3 base, 3 cells of clearance) on flat top and bottom surface patches, spaced >= 4 cells,
-## mirrored pairs spread along the hull, alternating top and bottom; an odd count puts one on the centre
-## line (top). Returns the number placed.
+## mirrored pairs spread along the hull, alternating top and bottom (a single pair starts on top, several pairs on a
+## face drawn from the seed); an odd count puts one on the centre line (top). Returns the number placed.
 static func _place_turrets(g: VoxelGrid, wanted: int, rng: RandomNumberGenerator, report: Array[String]) -> int:
 	if wanted <= 0:
 		return 0
@@ -470,6 +470,8 @@ static func _place_turrets(g: VoxelGrid, wanted: int, rng: RandomNumberGenerator
 	var cx_mid := float(g.sx - 1) * 0.5
 	var half_w := _half_width(g)
 	var first_face := rng.randi() % 2
+	if pairs == 1:
+		first_face = 0   # a single pair (the corvette's) sits on the deck: the belly only when there is no room on top
 	var order: Array[int] = []
 	# Pair slots first, then the centre single.
 	for k in pairs:

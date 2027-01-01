@@ -61,7 +61,7 @@ const GROUPS: Array = [
 		["pause", "Pause / close", EVERYWHERE], ["help", "All keys", EVERYWHERE], ["galaxy_map", "Galaxy map", FLIGHT | MAP],
 		["system_map", "System map", FLIGHT | MAP], ["map_switch", "Switch map", MAP], ["=F", "Galaxy map: fronts", MAP], ["=G", "Galaxy map: prices", MAP],
 		["=Enter", "Map: set route", MAP], ["radar_toggle", "Radar on / off", FLIGHT], ["radar_range", "Radar range", FLIGHT],
-		["station_menu", "Station menu", FLIGHT], ["leads", "Opportunities", FLIGHT], ["mission_log", "Missions", FLIGHT | BUILD], ["log_page", "Goals and chronicle", FLIGHT],
+		["station_menu", "Station menu", FLIGHT], ["leads", "Opportunities", FLIGHT], ["mission_log", "Missions", FLIGHT | BUILD], ["log_page", "Goals, chronicle and story", FLIGHT],
 		["raid_report", "Raid report", FLIGHT | BUILD], ["faction_message", "Faction message", FLIGHT], ["spawn_menu", "Spawn menu (creative)", FLIGHT | BUILD],
 		["agent_handover", "Autopilot on / off", FLIGHT], ["agents_panel", "Agents", FLIGHT | BUILD], ["world_board", "World board", FLIGHT],
 		["watch", "Watch target / stop", FLIGHT], ["watch_next", "Watch: next", WATCH], ["watch_prev", "Watch: previous", WATCH],

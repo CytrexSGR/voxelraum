@@ -1,5 +1,5 @@
 class_name RecordsPage
-## Draws the mission log's pages "Goals" (`Ambitions`) and "Chronicle" (`Chronicle`) into the log's box.
+## Draws the mission log's pages "Goals" (`Ambitions`), "Chronicle" (`Chronicle`) and "Story" (`Lore`) into the log's box.
 
 const HEAD_H := 36.0   ## the log's tabs
 const ROW_H := 28.0
@@ -16,6 +16,7 @@ const TEXT := Color(0.9, 0.95, 1.0)
 const DIM := Color(0.85, 0.93, 1.0, 0.6)
 const DONE := Color(0.45, 0.9, 0.55)
 const PINNED := Color(1.0, 0.82, 0.35)
+const NO_STORY := "Nothing yet. Read the old places, search derelicts, caches and black boxes, listen at the docks and on the radio."
 
 
 ## Height of the goals page: its longer column.
@@ -103,24 +104,41 @@ static func chronicle_rows(st: GameState) -> Array[Dictionary]:
 	return out
 
 
+## What he knows of the closed gate (`Lore`), by chapter; rows as `chronicle_rows`, what a chapter comes to last ("truth").
+static func story_rows(st: GameState) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for c in Lore.story(st):
+		out.append({"head": true, "text": "%s, %d of %d" % [c["title"], c["known"], c["of"]]})
+		var lines := (c["lines"] as Array).duplicate()
+		if c["truth"] != "":
+			lines.append(c["truth"])
+		for i in lines.size():
+			var rows := SignalInfo.wrap(ThemeDB.fallback_font, lines[i] as String, 15, MissionLog.WIDTH - 2.0 * PAD - 24.0)
+			for n in rows.size():
+				out.append({"head": false, "text": rows[n], "indent": n > 0, "by": 14.0, "truth": i == (c["lines"] as Array).size()})
+	return out
+
+
 ## Rows that fit the page `box`.
 static func chronicle_fit(box: Rect2) -> int:
 	return maxi(int((box.size.y - HEAD_H - 24.0) / LINE_H), 1)
 
 
-static func draw_chronicle(ci: CanvasItem, font: Font, box: Rect2, st: GameState, scroll: int) -> void:
-	var rows := chronicle_rows(st)
+static func draw_rows(ci: CanvasItem, font: Font, box: Rect2, rows: Array[Dictionary], scroll: int, none: String) -> void:
 	var x := box.position.x + PAD
 	var y := box.position.y + HEAD_H + 15.0
 	if rows.is_empty():
-		ci.draw_string(font, Vector2(x, y), "Nothing to tell yet", HORIZONTAL_ALIGNMENT_LEFT, -1.0, 17, DIM)
+		for row in SignalInfo.wrap(font, none, 15, box.size.x - 2.0 * PAD):
+			ci.draw_string(font, Vector2(x, y), row, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 15, DIM)
+			y += LINE_H
 		return
 	var last := mini(scroll + chronicle_fit(box), rows.size())
 	for i in range(scroll, last):
 		var head := rows[i]["head"] as bool
-		var indent := INDENT if rows[i].get("indent", false) == true else 0.0
+		var indent := rows[i].get("by", INDENT) as float if rows[i].get("indent", false) == true else 0.0
 		ci.draw_string(font, Vector2(x + (0.0 if head else 10.0 + indent), y), rows[i]["text"] as String, HORIZONTAL_ALIGNMENT_LEFT,
-				box.size.x - 2.0 * PAD - 10.0, 16 if head else 15, TITLE if head else TEXT)
+				box.size.x - 2.0 * PAD - 10.0, 16 if head else 15,
+				TITLE if head else (PINNED if rows[i].get("truth", false) == true else TEXT))
 		y += LINE_H
 	if scroll > 0 or last < rows.size():
 		ci.draw_string(font, Vector2(x, box.end.y - 8.0), "Mouse wheel: scroll", HORIZONTAL_ALIGNMENT_LEFT, -1.0, 13, DIM)

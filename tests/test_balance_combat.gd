@@ -129,8 +129,12 @@ func _run() -> void:
 		await _rule_station()
 	if only == "stationgrid":
 		await _station_grid()
-	if only == "" or only == "home":
+	if only == "raid":
+		await _print_raid()
+	if only == "home":
 		await _rule_home_defence()
+	elif only == "":
+		_home_in_own_process()
 	if _regress:
 		_regression()
 	await _fresh()
@@ -535,18 +539,75 @@ func _station_grid() -> void:
 ## Typical home defences against the biggest wave (4 pirates, no shield): 3 turrets do not hold (lost, or won with at most 1 turret
 ## left), 5 and 8 hold (docs/plan-faction-sim.md,
 ## night balance N7). Prints the turrets left and the time.
+## The 8 turret raid is decided by the draw: how many turrets survive depends on which of them the raiders pick and when.
+## Measured on 12 seeds, both on the hulls before the painted ones and after (the raiders fly `Blueprints.pirate`, so the
+## library does not enter): every raid cleared, turrets left 7 5 8 8 8 7 8 8 8 8 6 7, mean 7.33, standard deviation 1.0.
+## One seed against a limit of 6 therefore judged luck. It is now judged over `RAID_SEEDS` fights: every raid is cleared,
+## and the mean of the turrets left stays at `RAID_MEAN_MIN`, the measured mean less more than twice the spread of a mean
+## of that many seeds (1.0 / sqrt 8 = 0.35). The fights run side by side, each in its own process.
+const RAID_SEEDS := 8
+const RAID_MEAN_MIN := 6.5
+
+
+## `--only=raid --seed-k=N`: one raid of 4 against 8 turrets, a line `RAID <seed> <won> <turrets left> <seconds>`.
+func _print_raid() -> void:
+	var k := 0
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--seed-k="):
+			k = a.substr(9).to_int()
+	var r := await _raid(false, 4, 8, k)
+	print("RAID %d %d %d %.1f" % [k, 1 if (r["win"] as bool) else 0, r["turrets"] as int, r["seconds"] as float])
+
+
+func _raid_seeds() -> void:
+	var threads: Array[Thread] = []
+	for k in RAID_SEEDS:
+		var t := Thread.new()
+		t.start(_godot.bind("tests/test_balance_combat.gd", _child_args("raid", PackedStringArray(["--seed-k=%d" % k]))))
+		threads.append(t)
+	var rx := RegEx.create_from_string("(?m)^RAID (\\d+) (\\d) (\\d+) (-?[\\d.]+)")
+	var won := 0
+	var ran := 0
+	var left: Array[int] = []
+	for t in threads:
+		var out := t.wait_to_finish() as String
+		var m := rx.search(out)
+		if m == null:
+			print(out.right(600))
+			continue
+		ran += 1
+		won += m.get_string(2).to_int()
+		left.append(m.get_string(3).to_int())
+	var sum := 0
+	for n in left:
+		sum += n
+	var mean := float(sum) / float(maxi(left.size(), 1))
+	print("RULE home defence: 8 turrets vs a wave of 4 over %d seeds: cleared %d, turrets left %s, mean %.2f" % [ran, won, str(left), mean])
+	_check("home: 8 turrets clear a wave of 4 on every one of %d seeds" % RAID_SEEDS, ran == RAID_SEEDS and won == ran, "cleared %d of %d" % [won, ran], "home:8")
+	_check("home: 8 turrets keep %.1f of them on average" % RAID_MEAN_MIN, ran == RAID_SEEDS and mean >= RAID_MEAN_MIN, "mean %.2f %s" % [mean, str(left)], "home:8")
+
+
+func _child_args(only: String, extra := PackedStringArray()) -> PackedStringArray:
+	var args := PackedStringArray()
+	for a in OS.get_cmdline_user_args():
+		if not a.begins_with("--only=") and a != "--regress":
+			args.append(a)
+	args.append("--only=" + only)
+	args.append_array(extra)
+	return args
+
+
 func _rule_home_defence() -> void:
 	var res := {}
-	for n: int in [3, 5, 8]:
+	for n: int in [3, 5]:
 		res[n] = await _raid(false, 4, n)
 		var r: Dictionary = res[n]
 		print("RULE home defence: %d turrets vs a wave of 4: cleared=%s in %.1f s, %d turrets left" % [n, str(r["win"]), r["seconds"] as float, r["turrets"] as int])
 	var r3: Dictionary = res[3]
 	var r5: Dictionary = res[5]
-	var r8: Dictionary = res[8]
 	_check("home: 3 turrets do not hold a wave of 4 (not cleared, or at most 1 turret left)", not ((r3["win"] as bool) and (r3["turrets"] as int) >= 2), str(r3), "home:3")
 	_check("home: 5 turrets hold a wave of 4 (cleared, at most 1 turret lost)", (r5["win"] as bool) and (r5["turrets"] as int) >= 4, str(r5), "home:5")
-	_check("home: 8 turrets hold a wave of 4 and keep >= 6", (r8["win"] as bool) and (r8["turrets"] as int) >= 6, str(r8), "home:8")
+	_raid_seeds()
 
 
 # --- regression of the unchanged windows ---------------------------------------------------------
@@ -559,6 +620,21 @@ func _godot(script: String, args: PackedStringArray) -> String:
 	var out: Array = []
 	OS.execute(OS.get_executable_path(), full, out, true)
 	return "".join(out as Array[String]) if not out.is_empty() else ""
+
+
+## The home defence rules are one seeded fight each, and what flew before them changes it (shots, missiles and shields
+## stagger on the physics frame): after longer table fights with other hulls the 8 turret raid kept 5 turrets instead of 7,
+## though no fleet hull is in it. In its own process the verdict is that of `--only=home`, whatever ran before.
+func _home_in_own_process() -> void:
+	var out := _godot("tests/test_balance_combat.gd", _child_args("home"))
+	for m in RegEx.create_from_string("(?m)^(RULE|PASS|FAIL|GAP ).*$").search_all(out):
+		print(m.get_string())
+	var failed := RegEx.create_from_string("(?m)^failed: (\\d+)").search(out)
+	var gaps := RegEx.create_from_string("(?m)^gaps: (\\d+)").search(out)
+	_check("home defence ran in its own process", failed != null and gaps != null, out.right(600))
+	if failed != null and gaps != null:
+		_failed += failed.get_string(1).to_int()
+		_gaps += gaps.get_string(1).to_int()
 
 
 func _regression() -> void:

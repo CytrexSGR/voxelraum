@@ -164,6 +164,8 @@ var _ncz := 0
 var _chunk_mesh: Array = []  # MeshInstance3D or null per chunk
 var _detail: DetailLayer  # form look only, null until a chunk has detail
 var far_lod: FarLod = null  # the far level, from the first setup on
+## The fine painted picture of a library hull (`HullSkin.attach`), null for every other body.
+var skin: HullSkin = null
 ## Counts up with every change of the grid that changes how the body looks.
 var shape_rev := 0
 var _look := Look.level  # the level the chunks are built for
@@ -229,6 +231,8 @@ func setup(g: VoxelGrid, vs: float, trimesh: bool, first_sync := true, like: Vox
 		far_lod = FarLod.new(self)
 		add_child(far_lod)
 	far_lod.reset()
+	if skin != null:
+		skin.reset()
 	for owners: Variant in _chunk_owners:
 		for o in owners as PackedInt32Array:
 			remove_shape_owner(o)
@@ -278,12 +282,17 @@ func chunk_meshes() -> Array[MeshInstance3D]:
 	return out
 
 
-## Shows or hides the chunk meshes and detail boxes; `far_lod` draws its mesh instead of them.
+## Shows or hides the chunk meshes and detail boxes; `far_lod` draws its mesh instead of them, `skin` its finer ones.
 func show_near(on: bool) -> void:
+	var coarse := on and not _skinned()
 	for mi in chunk_meshes():
-		mi.visible = on
+		mi.visible = coarse
 	if _detail != null:
-		_detail.visible = on
+		_detail.visible = coarse
+
+
+func _skinned() -> bool:
+	return skin != null and skin.showing
 
 
 ## Recomputes mass, centre of mass and inertia from the grid (plus `_extra_mass()`).
@@ -580,6 +589,8 @@ func ensure_bounds(mn: Vector3i, mx: Vector3i) -> Vector3i:
 	var keep_age := age
 	var keep_removed := _removed.duplicate()
 	origin_offset -= Vector3(shift) * voxel_size
+	if skin != null:
+		skin.offset -= shift
 	_flush_removed_into(keep_removed, shift, g)
 	setup(g, voxel_size, use_trimesh)
 	age = keep_age
@@ -943,6 +954,8 @@ func _mark_dirty(x: int, y: int, z: int, level: int) -> void:
 					_dirty[ci] = level
 	_dirty_any = true
 	shape_rev += 1
+	if skin != null:
+		skin.touch(Vector3i(x, y, z), Vector3i(x, y, z))
 
 
 ## Meshes the cells from `mn` to `mx` anew (a modelled part went or came: MountSystem).
@@ -967,6 +980,8 @@ func _mark_region_dirty(mn: Vector3i, mx: Vector3i, level: int) -> void:
 					_dirty[ci] = level
 	_dirty_any = true
 	shape_rev += 1
+	if skin != null:
+		skin.touch(mn, mx)
 
 
 # --- tick -------------------------------------------------------------------------------
@@ -1099,6 +1114,8 @@ func _split_off(removed: PackedInt32Array) -> Dictionary:
 		if first_sync:
 			sync_left -= pg.count
 		piece.setup(pg, vs, pg.count > 3000, first_sync)
+		if skin != null and pg.count >= HullSkin.PIECE_CELLS_MIN:
+			HullSkin.attach(piece, skin.source, skin.offset + mn)
 		piece.reset_physics_interpolation()
 		if journal != null:  # mp journal
 			piece.journal = journal
@@ -1321,7 +1338,7 @@ func _chunk_node(ci: int) -> MeshInstance3D:
 	if mi == null:
 		mi = MeshInstance3D.new()
 		add_child(mi)
-		mi.visible = not far_lod.showing
+		mi.visible = not far_lod.showing and not _skinned()
 		_chunk_mesh[ci] = mi
 	mi.material_override = _get_material(voxel_size, faction)
 	return mi
@@ -1332,7 +1349,7 @@ func _set_detail(at: Vector3i, detail: Dictionary) -> void:
 		if detail.is_empty():
 			return
 		_detail = DetailLayer.new(voxel_size, origin_offset, CHUNK)
-		_detail.visible = not far_lod.showing
+		_detail.visible = not far_lod.showing and not _skinned()
 		add_child(_detail)
 	_detail.set_chunk(at, detail, _get_material(voxel_size, faction), faction)
 

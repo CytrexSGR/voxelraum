@@ -22,6 +22,9 @@ extends Resource
 @export var emission_energy := 2.5
 ## MeshSlots prefix: res://assets/meshes/<mesh_set>/<key>.glb.
 @export var mesh_set := ""
+## How worn the paint of the fine skin of this kit's ships looks (voxel_skin.gdshader): 0 = factory lacquer, 1 = muted,
+## speckled scrap paint. Picture only.
+@export var skin_weather := 0.0
 ## OKLab distance for the palette check (tests/test_style.gd).
 @export var palette_tolerance := 0.09
 

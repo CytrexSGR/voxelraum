@@ -270,7 +270,21 @@ func _on_signal_finished(sig: Dictionary, what: Dictionary) -> void:
 		if piece.get("charted", false) as bool:
 			action = "map:%d" % (Signals.relics(st)[piece["relic"] as int]["system"] as int)
 		main.events.notify.emit(text, WorldEvents.Level.INFO, action)
+	if _begin() and sig.get("kind", "") in ["cache", "derelict", "box"]:
+		_tell_find(sig)
 	poll()
+
+
+## What else lay there (`Lore`): shown, and kept with the day's events.
+func _tell_find(sig: Dictionary) -> void:
+	var st := main.state
+	var info := st.galaxy.get_system(sig.get("system", st.current_system) as int)
+	var id := Lore.next_find(st, info.ring) if info != null else ""
+	if id == "" or not Lore.learn(st, id):
+		return
+	add(st, "%s in %s: %s" % [SignalInfo.KIND_NAMES[sig["kind"]], info.name, Lore.text_of(id)])
+	if main.hud != null:
+		main.hud.tell("Also there: " + Lore.text_of(id))
 
 
 ## Charts finished and relics found, each told once; a found relic with its log.
@@ -290,6 +304,10 @@ func _watch_finds() -> void:
 			var text := "Found %s in %s" % [r["name"], where]
 			for line: String in r["lines"] as Array[String]:
 				text += "\n" + line
+			for id in Lore.relic_more(r["index"] as int):
+				if Lore.learn(st, id) and main.hud != null:
+					main.hud.tell(Lore.text_of(id))
+				text += "\n" + Lore.text_of(id)
 			add(st, text, (st.finds["relics"] as Dictionary)[k] as float)
 			if found.size() == Signals.RELICS.size():
 				add(st, "All five old places found")

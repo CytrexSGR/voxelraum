@@ -1,0 +1,552 @@
+{
+	"version": 1,
+	"chapters": [
+		{
+			"id": "bolts",
+			"title": "Who closed the First Gate",
+			"truth": "The First Gate never broke. It was taken apart from this side, on the Council's order.",
+			"clues": [
+				"relic:4:1",
+				"relic:4:0",
+				"crane3",
+				"fund_rim1",
+				"fund_mid3",
+				"fund_core3"
+			]
+		},
+		{
+			"id": "crew",
+			"title": "The crews at the bolts",
+			"truth": "The last crews had a seat promised in writing. They were left here, and the pirates are their grandchildren.",
+			"clues": [
+				"relic:1:2",
+				"fund_rim2",
+				"yard_extra1",
+				"ark_extra1",
+				"pir3",
+				"pir4",
+				"rum5"
+			]
+		},
+		{
+			"id": "home",
+			"title": "The old home",
+			"truth": "The scouts found the old home dark and empty. The Council sold the last crossing all the same.",
+			"clues": [
+				"relic:4:2",
+				"fund_mid1",
+				"fund_mid2",
+				"rum3",
+				"rum8"
+			]
+		},
+		{
+			"id": "anvil",
+			"title": "The rock at the Anvil",
+			"truth": "The rock was no accident. The crews who had been left behind threw it.",
+			"clues": [
+				"relic:3:1",
+				"relic:3:2",
+				"anvil_extra1",
+				"pir8",
+				"rum7"
+			]
+		},
+		{
+			"id": "ledger",
+			"title": "What the Crown keeps",
+			"truth": "The Crown keeps the list, the bolts and two names. The pirates came for the list, the Lumen for the names.",
+			"clues": [
+				"pir9",
+				"lumen5",
+				"fund_core2",
+				"fund_crown1",
+				"rum12"
+			]
+		},
+		{
+			"id": "sparrow",
+			"title": "How Sparrow fell",
+			"truth": "The Salvagers sold the booms. The Cranefolk kept the licence, and kept quiet.",
+			"clues": [
+				"crane5",
+				"sal6",
+				"fund_sparrow1",
+				"rum13"
+			]
+		},
+		{
+			"id": "choir",
+			"title": "The twelfth name",
+			"truth": "",
+			"clues": [
+				"relic:2:1",
+				"relic:2:2",
+				"lumen4",
+				"choir_extra1",
+				"fund_mid4",
+				"rum10"
+			]
+		}
+	],
+	"texts": {
+		"ark_extra1": {
+			"kind": "relic",
+			"relic": 0,
+			"text": "Chalk names by the boat racks. Four lines are uncrossed. The others were collected years ago."
+		},
+		"ark_extra2": {
+			"kind": "relic",
+			"relic": 0,
+			"text": "Eleven dated welds along the keel. The newest is dated forty years before the landing. Nobody was welding when she came in."
+		},
+		"yard_extra1": {
+			"kind": "relic",
+			"relic": 1,
+			"text": "Pay chits in the foreman's drawer, made out to hull twelve. Each says the same: passage after launch."
+		},
+		"yard_extra2": {
+			"kind": "relic",
+			"relic": 1,
+			"text": "Hull twelve is a passenger frame, not a hauler. Bunks for nine hundred, no cargo tie-downs."
+		},
+		"choir_extra1": {
+			"kind": "relic",
+			"relic": 2,
+			"text": "The twelfth column hums when the survey tape is played back. No one ever wrote its name."
+		},
+		"choir_extra2": {
+			"kind": "relic",
+			"relic": 2,
+			"text": "Lumen keep nine of the eleven names on glass. They will not say who keeps the other two."
+		},
+		"anvil_extra1": {
+			"kind": "relic",
+			"relic": 3,
+			"text": "The magazine is full. The last hour's rounds went into the rock. No ship ever came in range."
+		},
+		"anvil_extra2": {
+			"kind": "relic",
+			"relic": 3,
+			"text": "Bunks for sixty. The roll lists fifty-nine. The last name is scratched out and written again on the barred door."
+		},
+		"gate_extra1": {
+			"kind": "relic",
+			"relic": 4,
+			"text": "Eleven bolts in a crate under the dial, all drawn and counted. The crate is addressed to the Crown."
+		},
+		"gate_extra2": {
+			"kind": "relic",
+			"relic": 4,
+			"text": "The photograph shows nine people in yard coats. No one in it wears a Shipwright's blue."
+		},
+		"sw1": {
+			"kind": "radio",
+			"by": "shipwrights",
+			"text": "This is Council traffic. Licences are checked at the yard. Bring the signed manifest and no extra hulls."
+		},
+		"sw2": {
+			"kind": "radio",
+			"by": "shipwrights",
+			"text": "We sell kits, not history. The yards in the core sell designs to captains we trust, and that is all."
+		},
+		"sw3": {
+			"kind": "radio",
+			"by": "shipwrights",
+			"text": "The rim gates work. The First Gate is closed by order of the Council. Do not ask twice."
+		},
+		"sw5": {
+			"kind": "radio",
+			"by": "shipwrights",
+			"text": "The Crown holds. We paid for the repair with our own plate. We remember who came when it burned."
+		},
+		"sw6": {
+			"kind": "radio",
+			"by": "shipwrights",
+			"text": "Passage was never a right. It was a seat on a manifest, and the manifest was full when the door shut."
+		},
+		"sw7": {
+			"kind": "radio",
+			"by": "shipwrights",
+			"text": "A builder's mark is a promise. Ours is on every ring you use. Keep your hands off the closed one."
+		},
+		"crane2": {
+			"kind": "radio",
+			"by": "cranefolk",
+			"text": "That gate can be mended. I have the old drawings. I need the other half of the ring and one quiet week."
+		},
+		"crane3": {
+			"kind": "radio",
+			"by": "cranefolk",
+			"text": "Do not tell me about the bolts. I know whose hands drew them. I also know who gave the order."
+		},
+		"crane4": {
+			"kind": "radio",
+			"by": "cranefolk",
+			"text": "The rock at the Anvil was no accident. Ask the Council what it signed at hour eighteen."
+		},
+		"crane5": {
+			"kind": "radio",
+			"by": "cranefolk",
+			"text": "Sparrow fell when the booms were sold. The Salvagers say the gate was old. Both can be true."
+		},
+		"crane6": {
+			"kind": "radio",
+			"by": "cranefolk",
+			"text": "Anchor, boom, brace. Say it in that order and your station will outlast the hand that built it."
+		},
+		"crane7": {
+			"kind": "radio",
+			"by": "cranefolk",
+			"text": "If the First Gate can be mended, the passage opens again. I will build it. I will not hear otherwise."
+		},
+		"sal1": {
+			"kind": "radio",
+			"by": "salvagers",
+			"text": "Wreck off the rim, forward hold open. Scan it, send the shape, we pay per intact frame."
+		},
+		"sal3": {
+			"kind": "radio",
+			"by": "salvagers",
+			"text": "No credit on the rim. Blocks, water, or scan data. The name of your mother does not scan."
+		},
+		"sal4": {
+			"kind": "radio",
+			"by": "salvagers",
+			"text": "We sell truth by the crate. Buy the crate, do not ask who packed it, and do not open it in the lane."
+		},
+		"sal5": {
+			"kind": "radio",
+			"by": "salvagers",
+			"text": "Bolt crates out of the core yards, stamped and counted. Old orders sell best, and these are old."
+		},
+		"sal6": {
+			"kind": "radio",
+			"by": "salvagers",
+			"text": "Cranefolk buried the Sparrow dead and kept the licence. We buried the booms and kept the price."
+		},
+		"sal7": {
+			"kind": "radio",
+			"by": "salvagers",
+			"text": "The middle gate is patched. It will hold a season. Whether the season holds you is your business."
+		},
+		"lumen1": {
+			"kind": "radio",
+			"by": "lumen",
+			"text": "We will come and look at your station. If it is ugly, we will say so, and we will not soften it."
+		},
+		"lumen2": {
+			"kind": "radio",
+			"by": "lumen",
+			"text": "Crystal, not ore. A line that flickers is worse than a wall with no line at all."
+		},
+		"lumen3": {
+			"kind": "radio",
+			"by": "lumen",
+			"text": "The Choir was here before your gates. It does not sing for you. It does not sing for us either."
+		},
+		"lumen4": {
+			"kind": "radio",
+			"by": "lumen",
+			"text": "We gave each pillar a name. Eleven are written. The twelfth pillar answers anyway."
+		},
+		"lumen5": {
+			"kind": "radio",
+			"by": "lumen",
+			"text": "At the Crown we came for the names, not the wall. The wall was already burning. We do not say this often."
+		},
+		"lumen6": {
+			"kind": "radio",
+			"by": "lumen",
+			"text": "The survey boat came back with a tape. We played the tape to the pillars. One of them answered."
+		},
+		"lumen7": {
+			"kind": "radio",
+			"by": "lumen",
+			"text": "You may keep a gallery in your station. Keep it clean, and put it where the light can reach it."
+		},
+		"pir2": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "Your home station has a loose wall. We noticed. We are patient, and nobody pays us to be patient."
+		},
+		"pir3": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "We stayed at the bolts. Your builders went through. The bill is still open."
+		},
+		"pir4": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "The last crossing was ours by promise. We have the paper. We also have the guns."
+		},
+		"pir5": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "Tell your captains the black and red do not stop at the rim. The rim is where we start."
+		},
+		"pir6": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "The Maw is gone, and you still pay the toll. Think about that before you count your blocks."
+		},
+		"pir7": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "We do not trade. We collect. Anyone who says a pirate sells has never read a toll slip."
+		},
+		"pir8": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "We threw the first rock at the Anvil. It had a gate's name on it, and the guns never stopped us."
+		},
+		"pir9": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "The Crown keeps the list. We came for the list, not the wall. The wall burned for nothing."
+		},
+		"pir10": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "The Tollkeeper takes blocks, water, or a name. Names go in the book, and the book is read aloud."
+		},
+		"pir11": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "The Ferryman sells seats to the First Gate. Bring a coat. The dial is cold and the door does not open."
+		},
+		"pir12": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "The Unburied is reading the bolt crews aloud again. Bring a seat paper or pay double."
+		},
+		"pir13": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "The Lamplighter's lantern burns at the gate. Follow it, and your hull will make a fine wreck."
+		},
+		"pir14": {
+			"kind": "radio",
+			"by": "pirates",
+			"text": "The Gatebreaker does not ask for toll. She asks which gate you need to use tomorrow."
+		},
+		"fund_rim1": {
+			"kind": "find",
+			"band": "rim",
+			"text": "Bolt crate under the floor plates. Gateworks stamp, count eleven, empty. Sold and sold again."
+		},
+		"fund_rim2": {
+			"kind": "find",
+			"band": "rim",
+			"text": "Pay chit, water-stained: four seats on the last crossing, paid in full. Sixty-two years of interest."
+		},
+		"fund_rim3": {
+			"kind": "find",
+			"band": "rim",
+			"text": "A child's chalk drawing of a ring with one side gone. Four names under it, all crossed out."
+		},
+		"fund_rim4": {
+			"kind": "find",
+			"band": "rim",
+			"text": "Ledger stub, torn: nine passengers booked to the far side. The clerk wrote: no return fare needed."
+		},
+		"fund_rim5": {
+			"kind": "find",
+			"band": "rim",
+			"text": "Ration tin, date stamp from the closing year. Inside, a folded crossing share, never redeemed."
+		},
+		"fund_mid1": {
+			"kind": "find",
+			"band": "mid",
+			"text": "Scout boat, log spool intact. Day nine: the far shore shows no lamps. Day ten: still no lamps."
+		},
+		"fund_mid2": {
+			"kind": "find",
+			"band": "mid",
+			"text": "Sealed survey copy, opened: the far side is empty. Recommend no return. Signed by three builders."
+		},
+		"fund_mid3": {
+			"kind": "find",
+			"band": "mid",
+			"text": "Gate ring segment, cut clean. No blast scoring. The bolt holes are threaded and empty."
+		},
+		"fund_mid4": {
+			"kind": "find",
+			"band": "mid",
+			"text": "Survey tape labeled with the Choir's hum. On the label, in a Lumen hand: it answered once."
+		},
+		"fund_mid5": {
+			"kind": "find",
+			"band": "mid",
+			"text": "Cable drum from the gate works, still full. The work order underneath says: after the last crossing."
+		},
+		"fund_core1": {
+			"kind": "find",
+			"band": "core",
+			"text": "Hull plate from the Maw, painted over twice. Under the black and red: evacuation frame, core yard stamp."
+		},
+		"fund_core2": {
+			"kind": "find",
+			"band": "core",
+			"text": "Crown tender, manifest intact: eleven names, one line blank, delivered to the vault."
+		},
+		"fund_core3": {
+			"kind": "find",
+			"band": "core",
+			"text": "Bolt holes in a gate rib, cut from this side. Crate label: the Crown. Hand mark: yard nine."
+		},
+		"fund_core4": {
+			"kind": "find",
+			"band": "core",
+			"text": "Crown repair slip: intake cracked, fighter kept in the yard, pilot's card blank. Nobody claims the bill."
+		},
+		"fund_core5": {
+			"kind": "find",
+			"band": "core",
+			"text": "Locker from the Crown yard: crystal shards and a Lumen note, paid in full, no bill attached."
+		},
+		"fund_sparrow1": {
+			"kind": "find",
+			"band": "mid",
+			"text": "Sparrow station log: booms gone, ring singing. We are holding the brace. Tell the gate crew to hurry."
+		},
+		"fund_crown1": {
+			"kind": "find",
+			"band": "core",
+			"text": "Crown vault inventory, page two: one blank line where the twelfth name should stand."
+		},
+		"rum1": {
+			"kind": "talk",
+			"text": "They say the First Gate did not break. They say somebody opened it and counted the bolts."
+		},
+		"rum2": {
+			"kind": "talk",
+			"text": "A Salvager captain sells bolts with a Gateworks stamp. He had nine, and now he has none."
+		},
+		"rum3": {
+			"kind": "talk",
+			"text": "The Council buys scan data from the First Gate. Then the data is gone from the market."
+		},
+		"rum4": {
+			"kind": "talk",
+			"text": "The Lumen never fight, they say. Somebody should explain the Glimmers at the Crown."
+		},
+		"rum5": {
+			"kind": "talk",
+			"text": "The toll at the rim is not for the gate. It is for a seat that was promised years ago."
+		},
+		"rum6": {
+			"kind": "talk",
+			"text": "Cranefolk chalk the same words on every new hull. Finish her first, then we go."
+		},
+		"rum7": {
+			"kind": "talk",
+			"text": "The Anvil's door says the guns never stopped. The Council says the fortress fell by accident."
+		},
+		"rum8": {
+			"kind": "talk",
+			"text": "A scout boat came back from the far side with a spool and no crew willing to talk about it."
+		},
+		"rum9": {
+			"kind": "talk",
+			"text": "Pirates leave the Lumen galleries alone. The pirates say bright light is bad for business."
+		},
+		"rum10": {
+			"kind": "talk",
+			"text": "The Choir keeps humming. The Lumen keep writing names. Nobody keeps the twelfth."
+		},
+		"rum11": {
+			"kind": "talk",
+			"text": "The last four boats on the Ark were sealed for a crew that never came to collect them."
+		},
+		"rum12": {
+			"kind": "talk",
+			"text": "The Crown keeps the real manifest. The copy the Council shows buyers is shorter."
+		},
+		"rum13": {
+			"kind": "talk",
+			"text": "Sparrow fell when the booms went missing. The licence stayed with the Cranefolk."
+		},
+		"mis_sw1": {
+			"kind": "board",
+			"by": "shipwrights",
+			"missions": [
+				"ship_order"
+			],
+			"text": "Deliver the ship kit. The Council pays on inspection, not on a promise."
+		},
+		"mis_sw2": {
+			"kind": "board",
+			"by": "shipwrights",
+			"missions": [
+				"haul"
+			],
+			"text": "Haul this sealed crate for the Council. Do not open it, do not weigh it, do not ask what a ledger weighs."
+		},
+		"mis_crane1": {
+			"kind": "board",
+			"by": "cranefolk",
+			"missions": [
+				"deliver"
+			],
+			"text": "Haul steel and titanium. The boom is yellow and the gate is waiting."
+		},
+		"mis_crane2": {
+			"kind": "board",
+			"by": "cranefolk",
+			"missions": [
+				"repair_gate"
+			],
+			"text": "Repair a damaged gate: brace first, then patch, then test it under load."
+		},
+		"mis_crane3": {
+			"kind": "board",
+			"by": "cranefolk",
+			"missions": [
+				"supply",
+				"resupply"
+			],
+			"text": "Bring what is on the list. Anchor, boom, brace, and the place will stand."
+		},
+		"mis_sal1": {
+			"kind": "board",
+			"by": "salvagers",
+			"missions": [
+				"scan"
+			],
+			"text": "Scan the wrecks and bring us the shapes. We know who buys them."
+		},
+		"mis_sal2": {
+			"kind": "board",
+			"by": "salvagers",
+			"missions": [
+				"clear"
+			],
+			"text": "Clear the pirates from the lane. We count hulls, not stories."
+		},
+		"mis_sal3": {
+			"kind": "board",
+			"by": "salvagers",
+			"missions": [
+				"repair_gate"
+			],
+			"text": "Patch a gate with our booms. Our price, our terms."
+		},
+		"mis_lumen1": {
+			"kind": "board",
+			"by": "lumen",
+			"missions": [
+				"showcase"
+			],
+			"text": "Build something worth looking at, then call us. We will judge it, and we will be honest."
+		},
+		"mis_lumen2": {
+			"kind": "board",
+			"by": "lumen",
+			"missions": [
+				"deliver"
+			],
+			"text": "Bring crystal for a gallery. A flickering line is a small death, and we do not forgive it."
+		}
+	}
+}

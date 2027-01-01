@@ -1,7 +1,8 @@
 class_name FleetLibrary
 extends RefCounted
-## The imported voxel ship library (data/world/fleet/index.json + one JSON per ship, written by
-## tools/import_fleet.py). Shape only: roles map to blocks, function is fitted by `ShipFitter`.
+## The voxel ship library (data/world/fleet/index.json + one file per ship). JSON files (tools/import_fleet.py) hold the
+## shape only: roles map to blocks and the faction kit gives the colour. VXH1 files (.vxh, tools/hulls/recipes_fleet.py)
+## hold blocks, paint and shade: a dressed hull of one faction. Function is fitted by `ShipFitter` in both cases.
 ## Caches are filled by `warm_up()` on the main thread; reads from workers afterwards are safe.
 
 const DIR := "res://data/world/fleet/"
@@ -30,6 +31,7 @@ static func reset() -> void:
 	_index = []
 	_loaded = false
 	_grids = {}
+	SkinSource.clear()
 
 
 static func load_index() -> Array[Dictionary]:
@@ -83,6 +85,23 @@ static func preferred(class_id: String, faction_id: String) -> Array[Dictionary]
 static func warm_up() -> void:
 	for e in load_index():
 		_template(e)   # no copy: every batch of ships warms up in a frame
+		skin_of(e)
+
+
+## The fine painted skin of the entry ("skin": a file next to the hull), null when it has none.
+static func skin_of(entry: Dictionary) -> SkinSource:
+	var skin := entry.get("skin", "") as String
+	if skin == "":
+		return null
+	return SkinSource.of(_dir() + skin, _dir() + (entry.get("file", "") as String))
+
+
+## The skin of the library entry that names it (saves hold the file name, never a path); null when none does.
+static func skin_named(skin: String) -> SkinSource:
+	for e in load_index():
+		if skin != "" and (e.get("skin", "") as String) == skin:
+			return skin_of(e)
+	return null
 
 
 ## A fresh copy of the entry's grid (cells as blocks, nose at z = 0); null when the file is missing, unreadable
@@ -103,6 +122,10 @@ static func _template(entry: Dictionary) -> VoxelGrid:
 
 
 static func _read(path: String) -> VoxelGrid:
+	if path.ends_with(".vxh"):
+		var read := HullFile.read_path(path)
+		var coloured := read.get("grid") as VoxelGrid
+		return coloured if coloured != null and coloured.count > 0 else null
 	var f := FileAccess.open(path, FileAccess.READ)
 	if f == null:
 		return null

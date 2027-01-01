@@ -2338,6 +2338,14 @@ func _on_spot_read(relic: Dictionary, spot: int, _last: bool) -> void:
 		_log_queue.append(lines[spot] as String)
 
 
+## Shows `text` in the quiet place of the old places' logs, after what is still to be read there. It goes with the system.
+func tell(text: String) -> void:
+	var m := _main()
+	if m != null:
+		_log_system = m.state.current_system
+		_log_queue.append(text)
+
+
 func _draw_signals(m: Main) -> void:
 	signal_box = Rect2()
 	_draw_log_line(m)   # first: it gets the calm place, the rest keeps clear of it

@@ -93,8 +93,9 @@ static func _read(path: String) -> Dictionary:
 	var built := ShieldSystem._grid_bounds(g).size
 	var style: Variant = snap.get("faction")
 	var saved: Variant = data.get("saved")
-	return {"path": path, "bp": {"grid": g, "voxel_size": vs as float, "cockpit": GridCodec.vec_from(snap.get("cockpit")),
-			"own_design": true}, "style": roundi(style as float) if style is float else FactionKits.PLAYER,
+	var bp := {"grid": g, "voxel_size": vs as float, "cockpit": GridCodec.vec_from(snap.get("cockpit")), "own_design": true}
+	bp.merge(HullSkin.named_in(snap))
+	return {"path": path, "bp": bp, "style": roundi(style as float) if style is float else FactionKits.PLAYER,
 		"length_m": built[built.max_axis_index()] * (vs as float), "voxel_size": vs as float, "blocks": g.count,
 		"saved": saved as float if saved is float else 0.0}
 

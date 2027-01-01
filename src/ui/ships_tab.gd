@@ -240,7 +240,9 @@ func _live_blueprint() -> Dictionary:
 	var s := _main.player if _main != null else _ship
 	if not is_instance_valid(s):
 		return {}
-	return {"grid": s.grid, "voxel_size": s.voxel_size, "kit": s.faction}
+	var bp := {"grid": s.grid, "voxel_size": s.voxel_size, "kit": s.faction}
+	bp.merge(HullSkin.record(s))
+	return bp
 
 
 func _ships(sale: bool) -> Array:
@@ -1179,6 +1181,9 @@ class Turntable extends SubViewportContainer:
 		body.setup(g.copy(), vs, false)
 		MountSystem.attach(body)
 		PropRenderer.attach(body)
+		var skin := HullSkin.attach_from(body, bp)
+		if skin != null:
+			skin.flush()   # the picture does not tick: built now, shown for good
 		var box := ShieldSystem._grid_bounds(g)
 		body.position = -(body.origin_offset + box.get_center() * vs)
 		# Far enough that the hull fits whichever way it has turned.

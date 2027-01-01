@@ -21,6 +21,8 @@ var _design: VoxelGrid = null
 var _cockpit := Vector3.ZERO
 var _voxel := 0.5
 var _mode := Ship.Mode.MINING
+## `HullSkin.record` of the broken ship: the rebuilt one wears its skin again.
+var _skin := {}
 ## Cargo of a ship lost at a friendly dock: carried straight into the rebuilt ship (no wreck is made).
 var _carry_cargo: Dictionary = {}
 var _carry_goods: Dictionary = {}
@@ -283,6 +285,7 @@ func _keep_design(s: Ship) -> void:
 	_cockpit = (s.cockpit_local - s.origin_offset) / s.voxel_size
 	_voxel = s.voxel_size
 	_mode = s.mode
+	_skin = HullSkin.record(s)
 	_had_cargo = false
 	for id: Variant in s.cargo:
 		if (s.cargo[id] as float) > 0.0:
@@ -432,8 +435,9 @@ func _rebuild(where_id: String, at: Transform3D, lost_at_dock: bool) -> void:
 			if g.cells[i] != 0:
 				g.hp[i] = Blocks.HP[g.cells[i]]
 		bp = {"grid": g, "voxel_size": _voxel, "cockpit": _cockpit}
+		bp.merge(_skin)
 	else:
-		lost = Hangar.lose(st, _design, _voxel, _cockpit, _mode, _fee)
+		lost = Hangar.lose(st, _design, _voxel, _cockpit, _mode, _fee, _skin)
 		if not waiting.is_empty():
 			bp = Hangar.take(st, waiting[0])
 		if not bp.is_empty():
@@ -924,6 +928,7 @@ func restore(d: Dictionary) -> void:
 		return
 	var rs := SaveGame.restore_ship(main.state)
 	var design: VoxelGrid = null
+	_skin = HullSkin.named_in(rs)
 	if not rs.is_empty():
 		design = rs["design"] as VoxelGrid
 		if design == null:

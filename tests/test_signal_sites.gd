@@ -312,11 +312,14 @@ func _part_derelict() -> void:
 	var part := Signals.left(m.state, row["id"] as String).get("item", "") as String
 	_check("one part still on it, not loose yet", Plunder.is_piece(part) and Salvage.of(w).hoard.is_empty(), part)
 	var whole := w.grid.count
-	for i in 6:
+	# More than the 40 cells the two checks below let pass, however thin the hull is where he cuts.
+	for i in 40:
+		if m.signals.body.grid.count < whole - 60:
+			break
 		_cut(m, 1.0)
 		await _frames(2)
 	var half := m.signals.body.grid.count
-	_check("cut some of it", half < whole - 30 and half * 2 > whole and _finished.is_empty(), "%d of %d" % [half, whole])
+	_check("cut some of it", half < whole - 60 and half * 2 > whole and _finished.is_empty(), "%d of %d" % [half, whole])
 	await _leave(m)
 	await _go(m, row["system"] as int)
 	var now := m.signals.body.grid.count

@@ -744,6 +744,8 @@ static func situation_offers(offers: Array[Dictionary]) -> Array[Dictionary]:
 func _build_situation() -> void:
 	if _info == null:
 		return
+	if (_entry.get("kind", -1) as int) != NpcStation.Kind.OUTPOST:
+		_build_talk()   # an outpost has it on its missions page
 	var offers: Array[Dictionary] = []
 	if board != null:
 		offers = board.offers(_station_id)
@@ -1016,12 +1018,17 @@ func _build_missions() -> void:
 	var offers := board.offers(_station_id)
 	if offers.is_empty():
 		_body.add_child(_label("No offers right now.", 0.0, COL_DIM))
+	var lines := {}
 	for o in offers:
 		var r := HBoxContainer.new()
 		r.add_child(_label(o["title"] as String, 560.0))
 		r.add_child(_label(_reward_text(o), 230.0, COL_GOOD))
 		r.add_child(_btn("Accept", _accept.bind(o)))
 		_body.add_child(r)
+		var said := Lore.board_line(o["faction"] as String, o["kind"] as String)
+		if said != "" and not lines.has(said):
+			lines[said] = 1
+			_body.add_child(_label("    " + said, 0.0, COL_DIM))
 	var wanted := board.wanted(_station_id)
 	if not wanted.is_empty():
 		var r := HBoxContainer.new()
@@ -1043,8 +1050,22 @@ func _build_missions() -> void:
 	if not any:
 		_body.add_child(_label("None.", 0.0, COL_DIM))
 	_body.add_child(HSeparator.new())
+	_build_talk()
 	_build_rumours()
 	_build_sites()
+
+
+## What people say here (`Lore`), for nothing. Shown is heard.
+func _build_talk() -> void:
+	if state == null or _entry.is_empty() or not Ambitions.active(_find_main()):
+		return
+	var id := Lore.talk(state, _station_id)
+	if id == "":
+		return
+	Lore.learn(state, id)
+	_body.add_child(_label("Talk at the dock", 0.0, COL_DIM))
+	_body.add_child(_label(Lore.text_of(id)))
+	_body.add_child(HSeparator.new())
 
 
 ## What a faction's outpost has heard (docs/plan-sandbox-9-signals.md), bought as it is shown.

@@ -1,12 +1,12 @@
 class_name MissionLog
 extends Control
 ## The mission log, shown on O: active missions, one line each with its progress (docs/plan-world-1.md, P2; the record
-## format is in `GameState`), and the pages "Goals" and "Chronicle". The missions page is not modal; the other two take the
-## mouse, so he can click and scroll. Where a game keeps no records (`Ambitions.active`) there are no pages.
+## format is in `GameState`), and the pages "Goals", "Chronicle" and "Story" (`Lore`). The missions page is not modal; the others
+## take the mouse, so he can click and scroll. Where a game keeps no records (`Ambitions.active`) there are no pages.
 
-enum Page { MISSIONS, GOALS, CHRONICLE }
+enum Page { MISSIONS, GOALS, CHRONICLE, STORY }
 
-const PAGE_NAMES: Array[String] = ["Missions", "Goals", "Chronicle"]
+const PAGE_NAMES: Array[String] = ["Missions", "Goals", "Chronicle", "Story"]
 const GOALS_WIDTH := 1180.0
 const CHRONICLE_HEIGHT := 470.0
 ## The goals and the chronicle change slowly, and reading the progress looks at whole grids.
@@ -145,9 +145,9 @@ func _gui_input(event: InputEvent) -> void:
 				if (rows[id] as Rect2).has_point(click.position) and not Ambitions.done(state, id):
 					_main().chronicle.pin(id)
 					queue_redraw()
-	elif page == Page.CHRONICLE and (click.button_index == MOUSE_BUTTON_WHEEL_UP or click.button_index == MOUSE_BUTTON_WHEEL_DOWN):
+	elif page in [Page.CHRONICLE, Page.STORY] and (click.button_index == MOUSE_BUTTON_WHEEL_UP or click.button_index == MOUSE_BUTTON_WHEEL_DOWN):
 		var step := -3 if click.button_index == MOUSE_BUTTON_WHEEL_UP else 3
-		var most := maxi(RecordsPage.chronicle_rows(state).size() - RecordsPage.chronicle_fit(box), 0)
+		var most := maxi((RecordsPage.chronicle_rows(state) if page == Page.CHRONICLE else RecordsPage.story_rows(state)).size() - RecordsPage.chronicle_fit(box), 0)
 		_scroll = clampi(_scroll + step, 0, most)
 		queue_redraw()
 	accept_event()
@@ -283,7 +283,7 @@ func block() -> Rect2:
 	match page:
 		Page.GOALS:
 			return Rect2(at, Vector2(minf(GOALS_WIDTH, view.x - at.x - 4.0), RecordsPage.goals_height()))
-		Page.CHRONICLE:
+		Page.CHRONICLE, Page.STORY:
 			return Rect2(at, Vector2(WIDTH, minf(CHRONICLE_HEIGHT, view.y - at.y - 20.0)))
 	var charts := chart_lines()
 	return Rect2(at, Vector2(WIDTH, maxf(state.missions.size(), 1) * 24.0 + 44.0
@@ -317,7 +317,10 @@ func _draw() -> void:
 		RecordsPage.draw_goals(self, _font, box, _main())
 		return
 	if page == Page.CHRONICLE:
-		RecordsPage.draw_chronicle(self, _font, box, state, _scroll)
+		RecordsPage.draw_rows(self, _font, box, RecordsPage.chronicle_rows(state), _scroll, "Nothing to tell yet")
+		return
+	if page == Page.STORY:
+		RecordsPage.draw_rows(self, _font, box, RecordsPage.story_rows(state), _scroll, RecordsPage.NO_STORY)
 		return
 	var ls := lines(state)
 	var y := TOP + 26.0

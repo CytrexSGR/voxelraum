@@ -249,10 +249,12 @@ func _camera() -> Camera3D:
 func own_blueprint(hull: String) -> Dictionary:
 	var grid: VoxelGrid = null
 	var voxel := SHIP_VOXEL_M
+	var skin := {}
 	if hull == MY_SHIP:
 		var p := main.player
 		voxel = p.voxel_size
 		grid = (p.design if p.design != null else p.grid).copy()
+		skin = HullSkin.record(p)
 	else:
 		var clip := BlueprintStore.load_clip(hull)
 		if clip == null:
@@ -266,8 +268,10 @@ func own_blueprint(hull: String) -> Dictionary:
 	if core < 0:
 		return {}
 	var cls := ShipClasses.classify(grid.sz * voxel)
-	return {"grid": grid, "voxel_size": voxel, "own_design": true, "cockpit": Vector3(grid.coords(core)) + Vector3(0.5, 0.5, 0.5),
+	var bp := {"grid": grid, "voxel_size": voxel, "own_design": true, "cockpit": Vector3(grid.coords(core)) + Vector3(0.5, 0.5, 0.5),
 		"class": cls.id if cls != null else ""}
+	bp.merge(skin)
+	return bp
 
 
 ## Blueprints carry no core: the plain hull cells nearest the centre of mass become one. -1 without plain hull.
